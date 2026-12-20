@@ -48,6 +48,42 @@ export const mobileApps: MobileApp[] = [
     page: { tr: "/solaya", en: "/en/solaya" },
   },
   {
+    slug: "potlo",
+    name: "Potlo",
+    icon: "/images/apps/potlo.png",
+    label: { tr: "Masraf bölüşme", en: "Split expenses" },
+    description: {
+      tr: "Arkadaş, ev ve tatil gruplarında masrafları bölüştürür; sınırsız, reklamsız ve üyeliksiz.",
+      en: "Splits expenses with friends, housemates, and travel groups; unlimited, with no ads and no sign-up.",
+    },
+    appStore: appStore("potlo-split-expenses/id6845472268"),
+    googlePlay: play("app.potlo"),
+  },
+  {
+    slug: "teznot",
+    name: "TezNot",
+    icon: "/images/apps/teznot.png",
+    label: { tr: "İş & defter", en: "Jobs & ledger" },
+    description: {
+      tr: "Usta ve küçük esnaf için iş planı, tahsilat ve veresiye defteri tek yerde; hesap gerekmez, veriler telefonda kalır.",
+      en: "Jobs, payments, and who owes you in one place for tradespeople; no account needed, data stays on your phone.",
+    },
+    googlePlay: play("app.teznot"),
+  },
+  {
+    slug: "okshot",
+    name: "Okshot",
+    icon: "/images/apps/okshot.png",
+    label: { tr: "Vesikalık fotoğraf", en: "Passport photos" },
+    description: {
+      tr: "Pasaport ve vize fotoğraflarını evde çeker, resmi kurallara göre kontrol eder; fotoğraflar telefondan çıkmaz.",
+      en: "Takes passport and visa photos at home and checks them against official rules; photos never leave your phone.",
+    },
+    appStore: appStore("okshot-passport-visa-photo/id6839543786"),
+    googlePlay: play("work.someplus.okshot"),
+    page: { tr: "/okshot/", en: "/okshot/" },
+  },
+  {
     slug: "radar",
     name: "Radar WiFi",
     icon: "/images/apps/radar.png",
@@ -57,6 +93,7 @@ export const mobileApps: MobileApp[] = [
       en: "Finds every device on your Wi-Fi in seconds, tells you what they are, and flags the new ones.",
     },
     appStore: appStore("radar-wifi-network-scanner/id1312632062"),
+    googlePlay: play("com.yapps.radar"),
   },
   {
     slug: "gundem",
