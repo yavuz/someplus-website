@@ -29,5 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/solaya/`, lastModified: new Date("2026-11-15"), priority: 0.8 },
     { url: `${base}/en/solaya/`, lastModified: new Date("2026-11-15"), priority: 0.7 },
     { url: `${base}/gundem/`, lastModified: new Date("2026-11-02"), priority: 0.5 },
+    { url: `${base}/okshot/`, lastModified: new Date("2026-11-26"), priority: 0.8 },
   ];
 }
