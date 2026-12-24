@@ -52,6 +52,15 @@ export default function RootLayout({
     <html lang="tr">
       <head>
         <link rel="stylesheet" href="/fonts/WEB/css/satoshi.css" />
+        <script src="/site-analytics.js" defer />
+        <script
+          src="https://stats.listln.com/script.js"
+          defer
+          data-website-id="1e26cc16-defc-4570-a7b8-d5c0213dbc12"
+          data-domains="someplus.work"
+          data-do-not-track="true"
+          data-before-send="someplusBeforeTrack"
+        />
       </head>
       <body>{children}</body>
     </html>

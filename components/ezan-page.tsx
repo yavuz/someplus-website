@@ -355,7 +355,7 @@ function StoreButtons({ locale }: { locale: Locale }) {
 
   return (
     <div className="ezan-stores">
-      <a className="ezan-store" href={appStoreUrl} target="_blank" rel="noopener noreferrer">
+      <a className="ezan-store" href={appStoreUrl} target="_blank" rel="noopener noreferrer" data-umami-event="ezan_app_store_click">
         <AppleMark />
         <span>
           <small>{text.appStore}</small>
@@ -365,6 +365,7 @@ function StoreButtons({ locale }: { locale: Locale }) {
       <a
         className="ezan-store"
         href={`${playStoreUrl}&hl=${locale}`}
+        data-umami-event="ezan_google_play_click"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -535,7 +536,12 @@ export function EzanPage({ locale }: { locale: Locale }) {
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                  <a href={platform.href} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={platform.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-umami-event={platform.href === appStoreUrl ? "ezan_app_store_click" : "ezan_google_play_click"}
+                  >
                     {platform.cta}
                     <span aria-hidden="true">↗</span>
                   </a>
