@@ -77,11 +77,18 @@ App Store Connect bir kampanyayı en az 5 indirmeden sonra gösterir.
 
 ## Yayın
 
+**27 Aralık 2026'da canlıya alındı** (`01c3d3f`). nginx: `/etc/nginx/snippets/ezan-links.conf` ve site dosyasında tek `include`. Eski dosyalar sunucuda `/root/ezan-sayfalar-yedek-20261227/` (`out-ezan.tgz`, `nginx-someplus.work`, `commit.txt`).
+
+Geri alma: `cd /var/www/someplus.work && tar xzf /root/ezan-sayfalar-yedek-20261227/out-ezan.tgz` eski `out/ezan`, `out/en/ezan/get` ve `sitemap.xml` dosyalarını geri koyar; yeni klasörler ayrıca silinir. nginx için yedekteki dosyayı geri kopyala, `nginx -t && systemctl reload nginx`.
+
+Sonraki güncellemeler:
+
 Sunucuda `npm run build` çalıştırma (`out/demo` ve `out/games` yalnız canlıda). Kart ve davet sayfaları derleme istemez; `get`, `tv` ve `sitemap.xml` yerelde derlenip kopyalanır.
 
 1. Yerelde: `npm run ezan:pages` (değişiklik kalmamalı), testler, `npm run build`.
-2. Sunucuda `git pull --ff-only`, sonra `public/` altındaki yeni dosyalar `out/` içine: `ezan/{cuma,kandil,ramazan,bayram,ekle,pages,hatim,i18n}`, `ezan/store.js`, 10 dilin `<dil>/ezan/` klasörü, `.well-known/`.
+2. Commit'i sunucuya gönder (`docs/ezan-hatim.md` içindeki yol), sonra `public/` altındaki yeni dosyalar `out/` içine: `ezan/{cuma,kandil,ramazan,bayram,ekle,pages,hatim,i18n}`, `ezan/store.js`, 10 dilin `<dil>/ezan/` klasörü, `.well-known/`.
 3. Yerel `out/` içinden: `ezan/get/`, `ezan/tv/`, `en/ezan/get/`, `en/ezan/tv/`, `sitemap.xml` ve bu sayfaların istediği, sunucuda olmayan `_next/static` dosyaları.
 4. nginx: `server/ezan-links/nginx-locations.conf` → `/etc/nginx/snippets/ezan-links.conf`; site dosyasında `location ~ /\.` satırından önce `include snippets/ezan-links.conf;`, sonra `nginx -t && systemctl reload nginx`.
-5. Cloudflare HTML'i önbelleğe alıyor: değişen adresleri temizle ya da önbelleğin düşmesini bekle.
+5. Cloudflare HTML'i önbelleğe alıyor (30 dakikadan uzun): değişen adresleri Cloudflare panelinden temizle ya da önbelleğin düşmesini bekle. Yeni adreslerde sorun olmaz.
+   Cloudflare sayfalara kendi bot denetimini ve ölçüm betiğini ekler; sayfaların CSP'si ikisini de çalıştırmaz, konsoldaki iki hata bundandır.
 6. Kontrol: iki `.well-known` adresi 200 ve `application/json`; Apple'ın gördüğü hâl `https://app-site-association.cdn-apple.com/a/v1/someplus.work`; Google'ın denetleyicisi `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://someplus.work&relation=delegate_permission/common.handle_all_urls`.
