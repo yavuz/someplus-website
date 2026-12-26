@@ -15,6 +15,7 @@ Corporate website for **someplus.work** — a software studio offering enterpris
   - `/hizmetler/[slug]` and `/en/services/[slug]` — service detail pages, data in `lib/services.ts`
   - `/kvkk` and `/en/data-protection` — personal data protection notice
   - `/api/teklif.php` — quote form handler (`public/api/teklif.php`); sends via Resend. Reads `RESEND_API_KEY`, optional `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` from env or `api/config.php` on the server (see `config.example.php`)
+  - `/ezan/hatim/` — shared khatm page of the Ezan app: PHP + SQLite, not Next.js (`public/ezan/hatim/`, `public/api/ezan-hatim*.php`, `server/ezan-hatim/`). 11 languages from `public/ezan/i18n/`. Contract, deploy steps and nginx setup: `docs/ezan-hatim.md`
   - `/privacy` and `/en/privacy` — privacy approach
   - `/support` and `/en/support` — support guidance
 - The original static pages are retained under `legacy/` for reference.
