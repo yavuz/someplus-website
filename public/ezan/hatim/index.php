@@ -94,7 +94,8 @@ $boot = [
     'lang' => $lang,
     'explicitLang' => $askedLang !== null && hatim_match_language($askedLang) !== null,
     'languages' => array_map(static fn(string $l): array => ['code' => $l, 'name' => HATIM_NAMES[$l]], $languages),
-    'texts' => $texts,
+    // Aynı dosyada kart ve davet sayfalarının metinleri de var; buraya yalnız gerekenler gider.
+    'texts' => ['common' => $texts['common'], 'hatim' => $texts['hatim']],
     'shareTexts' => [
         'shareMessage' => $shareTexts['hatim']['shareMessage'],
         'adminMessage' => $shareTexts['hatim']['adminMessage'],

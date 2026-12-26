@@ -11,8 +11,9 @@
   const PAGE = '/ezan/hatim/';
   const EMAIL = 'info@someplus.work';
   const PRIVACY = lang === 'tr' ? '/privacy/ezan/#hatim' : '/privacy/ezan/#hatim-en';
-  const APP_STORE = 'https://apps.apple.com/app/id713708943';
-  const PLAY_STORE = 'https://play.google.com/store/apps/details?id=co.yapps.ezan';
+  // "hatim" kampanyası: App Store Connect ve Play Console'da bu sayfadan gelen indirmeler görünsün.
+  const APP_STORE = 'https://apps.apple.com/app/apple-store/id713708943?pt=107666803&ct=hatim&mt=8';
+  const PLAY_STORE = 'https://play.google.com/store/apps/details?id=co.yapps.ezan&referrer=utm_source%3Dhatim%26utm_medium%3Dweb%26utm_campaign%3Dhatim';
   const TITLE_MAX = 60;
   const NAME_MAX = 30;
   const TOTAL = 30;

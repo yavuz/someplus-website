@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- scripts/ezan-pages.mjs üretti; elle değiştirme. -->
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.listln.com; connect-src 'self' https://stats.listln.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Семейное приглашение · Ezan</title>
+<meta name="description" content="Добавьте близкого человека в список семьи в приложении Ezan и смотрите время его азана и ифтара на своём телефоне.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E5B52">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-itunes-app" content="app-id=713708943">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ezan">
+<meta property="og:title" content="Добавьте моё время намаза в список семьи">
+<meta property="og:description" content="Смотрите время моего азана и ифтара на своём телефоне.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://someplus.work/ru/ezan/ekle/">
+<meta property="og:image" content="https://someplus.work/images/ezan/icon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="/images/ezan/icon.png">
+<link rel="apple-touch-icon" href="/images/ezan/icon.png">
+<link rel="preload" href="/ezan/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ezan/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ezan/hatim/hatim.css?v=7508830acb">
+<link rel="stylesheet" href="/ezan/pages/pages.css?v=23aaeaa1b2">
+<script src="/site-analytics.js" defer></script>
+<script src="https://stats.listln.com/script.js" defer data-website-id="1e26cc16-defc-4570-a7b8-d5c0213dbc12" data-domains="someplus.work" data-do-not-track="true" data-before-send="someplusBeforeTrack"></script>
+<script src="/ezan/store.js?v=1f6d1d638f" defer></script>
+<script src="/ezan/pages/invite.js?v=b9cce6b43c" defer></script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="hero-bar">
+<span class="brand"><img src="/images/ezan/icon.png" width="36" height="36" alt="">Ezan</span>
+<a class="language" id="language" href="#languages" aria-haspopup="dialog" aria-label="Язык: Русский"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span>Русский</span></a>
+</div>
+<div class="hero-body">
+<h1 id="title" tabindex="-1">Семейное приглашение</h1>
+<p class="lead" id="lead">Добавьте близкого человека в список семьи в приложении Ezan и смотрите время его азана и ифтара на своём телефоне.</p>
+</div>
+</div></header>
+<main class="wrap">
+<noscript><p class="card">Чтобы увидеть приглашение, нужно включить JavaScript.</p></noscript>
+<section class="card" id="details" hidden>
+<p class="city"><span>Город</span><strong id="city" dir="auto"></strong></p>
+<div class="stack" id="open-box">
+<a class="btn primary" id="open">Открыть в Ezan</a>
+<p class="hint">Если Ezan открылся, а приглашения нет, обновите приложение.</p>
+</div>
+</section>
+<section class="card" id="steps">
+<h2>Если у вас ещё нет Ezan</h2>
+<ol class="steps">
+<li><p>Скачайте приложение и откройте его один раз.</p>
+<div class="stores">
+<a class="btn store" href="https://apps.apple.com/app/apple-store/id713708943?pt=107666803&#38;ct=invite&#38;mt=8" data-store="apple" target="_blank" rel="noopener"><span>App Store</span></a>
+<a class="btn store" href="https://play.google.com/store/apps/details?id=co.yapps.ezan&#38;referrer=utm_source%3Dapp%26utm_medium%3Dinvite%26utm_campaign%3Dinvite" data-store="google" target="_blank" rel="noopener"><span>Google Play</span></a>
+</div></li>
+<li><p>Снова нажмите на ссылку в сообщении.</p></li>
+</ol>
+</section>
+<p class="privacy" id="note">Имя и город есть только в самой ссылке. Эта страница не отправляет их нам.</p>
+<section class="app-promo" id="promo" hidden>
+<img src="/images/ezan/icon.png" width="64" height="64" alt="">
+<div><h2>Скачать приложение Ezan</h2><p>Время намаза, кибла и Коран</p></div>
+<div class="stores">
+<a class="btn store" href="https://apps.apple.com/app/apple-store/id713708943?pt=107666803&#38;ct=invite&#38;mt=8" data-store="apple" target="_blank" rel="noopener"><span>App Store</span></a>
+<a class="btn store" href="https://play.google.com/store/apps/details?id=co.yapps.ezan&#38;referrer=utm_source%3Dapp%26utm_medium%3Dinvite%26utm_campaign%3Dinvite" data-store="google" target="_blank" rel="noopener"><span>Google Play</span></a>
+</div>
+</section>
+<footer><a class="text-link" href="/privacy/ezan/#en" target="_blank" rel="noopener">Политика конфиденциальности</a></footer>
+</main>
+<dialog class="sheet" id="languages" aria-labelledby="languages-title"><div class="sheet-body">
+<div class="sheet-head"><h2 id="languages-title">Язык</h2><a class="icon-btn" id="languages-close" href="#" role="button" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>
+<ul class="languages" role="list">
+<li><a href="/en/ezan/ekle/" lang="en" hreflang="en" dir="auto"><span>English</span></a></li>
+<li><a href="/ezan/ekle/" lang="tr" hreflang="tr" dir="auto"><span>Türkçe</span></a></li>
+<li><a href="/ar/ezan/ekle/" lang="ar" hreflang="ar" dir="auto"><span>العربية</span></a></li>
+<li><a href="/de/ezan/ekle/" lang="de" hreflang="de" dir="auto"><span>Deutsch</span></a></li>
+<li><a href="/bn/ezan/ekle/" lang="bn" hreflang="bn" dir="auto"><span>বাংলা</span></a></li>
+<li><a href="/fa/ezan/ekle/" lang="fa" hreflang="fa" dir="auto"><span>فارسی</span></a></li>
+<li><a href="/fr/ezan/ekle/" lang="fr" hreflang="fr" dir="auto"><span>Français</span></a></li>
+<li><a href="/id/ezan/ekle/" lang="id" hreflang="id" dir="auto"><span>Bahasa Indonesia</span></a></li>
+<li><a href="/ur/ezan/ekle/" lang="ur" hreflang="ur" dir="auto"><span>اردو</span></a></li>
+<li><a href="/ms/ezan/ekle/" lang="ms" hreflang="ms" dir="auto"><span>Bahasa Melayu</span></a></li>
+<li><a href="/ru/ezan/ekle/" lang="ru" hreflang="ru" dir="auto" aria-current="true"><span>Русский</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+</ul>
+</div></dialog>
+<script type="application/json" id="page-data">{"campaign":{"source":"app","medium":"invite","campaign":"invite"},"title":"{name} делится с вами временем намаза","intro":"Добавьте близкого человека в список семьи в приложении Ezan и смотрите время его азана и ифтара на своём телефоне.","invalidTitle":"Приглашение неполное","invalidText":"Возможно, ссылка скопирована не полностью. Попросите отправителя поделиться ею ещё раз."}</script>
+</body>
+</html>

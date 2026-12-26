@@ -10,9 +10,10 @@ const load = lang => JSON.parse(raw(lang));
 
 // Texts that are rightly the same as in English.
 const SAME_AS_ENGLISH = {
-  de: ['hatim.juz', 'hatim.tableTitle'],
-  fr: ['hatim.juz', 'hatim.tableTitle'],
-  id: ['hatim.juz'],
+  de: ['hatim.juz', 'hatim.tableTitle', 'card.ramadan', 'card.eid'],
+  fr: ['hatim.juz', 'hatim.tableTitle', 'card.ramadan', 'card.messageLabel'],
+  id: ['hatim.juz', 'card.ramadan'],
+  ms: ['card.ramadan'],
 };
 
 const entries = data => Object.entries(data).flatMap(([section, texts]) =>
@@ -63,7 +64,10 @@ test('no text is empty, except the Arabic meaning of the dua', () => {
 test('nothing is left in English', () => {
   const english = Object.fromEntries(entries(load('en')));
   for (const lang of LANGS.filter(code => code !== 'en')) {
-    const same = entries(load(lang)).filter(([key, value]) => value === english[key]).map(([key]) => key);
+    // The app section is copied from the app by scripts/ezan-app-texts.mjs, so it is not checked here.
+    const same = entries(load(lang))
+      .filter(([key, value]) => !key.startsWith('app.') && value === english[key])
+      .map(([key]) => key);
     assert.deepEqual(same.sort(), (SAME_AS_ENGLISH[lang] || []).slice().sort(), lang);
   }
 });
