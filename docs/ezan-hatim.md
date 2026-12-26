@@ -80,28 +80,31 @@ SQLite, WAL, `secure_delete`, her bağlantıda `foreign_keys = ON`. Yol: `EZAN_H
 
 Bitiş tarihinden 30 gün sonra `cleanup` siler; aynı komut süresi dolan kayıtları yedeklerden de siler. Yedekler 7 gün tutulur.
 
-## Yayına alma
+## Yayın
 
-Sunucu 27 Aralık 2026'da yalnız okunarak kontrol edildi: site `/var/www/someplus.work/out`, PHP 8.4-FPM (`www-data`), `pdo_sqlite` ve `mbstring` var, Cloudflare gerçek IP ayarı var. `index` satırında `index.php` olmadığı için aşağıdaki nginx dosyası şart; yoksa `/ezan/hatim/` açılmaz.
+27 Aralık 2026'da canlıya alındı. Sunucu: `/var/www/someplus.work` (web kökü `out/`), PHP 8.4-FPM (`www-data`), veri `/var/lib/ezan-hatim/`. Yüklemeden önceki nginx dosyası ve gizlilik sayfası: `/root/ezan-hatim-yedek-20261227/`.
 
-1. **Kod:** `main`'i sunucuda çek, `npm run build`. `out/ezan/hatim/index.php`, `out/api/ezan-hatim*.php` ve `out/ezan/i18n/` oluşmuş olmalı.
-2. **Veri klasörü** (web kökünün dışında):
+**Sunucuda `npm run build` çalıştırma:** `out/demo` ve `out/games` yalnız canlıda duruyor, derleme `out/` klasörünü baştan yazar.
+
+Hatim dosyalarını güncellemek (hepsi `public/` altında olduğu için derleme gerekmez):
+
+```bash
+cd /var/www/someplus.work && git pull --ff-only
+cp -r public/ezan/hatim public/ezan/i18n public/ezan/fonts out/ezan/
+cp public/api/ezan-hatim-lib.php public/api/ezan-hatim.php out/api/
+```
+
+Kurulum bir kez yapıldı; yeni sunucuda sırası:
+
+1. Yukarıdaki dosyalar.
+2. Veri klasörü (web kökünün dışında):
    ```bash
    install -d -o www-data -g www-data -m 0750 /var/lib/ezan-hatim
    sudo -u www-data EZAN_HATIM_DB=/var/lib/ezan-hatim/hatim.sqlite php /var/www/someplus.work/server/ezan-hatim/manage.php init
    ```
-3. **nginx:** önce mevcut site dosyasını yedekle.
-   - `server/ezan-hatim/nginx-limit.conf` → `/etc/nginx/conf.d/ezan-hatim.conf`
-   - `server/ezan-hatim/nginx-locations.conf` → `/etc/nginx/snippets/ezan-hatim.conf`
-   - Site dosyasında `location ~ \.php$` satırından önce `include snippets/ezan-hatim.conf;`
-   - `nginx -t && systemctl reload nginx`
-4. **Zamanlanmış görev:** `server/ezan-hatim/cron` → `/etc/cron.d/ezan-hatim` (sahibi root, 0644).
-5. **Cloudflare:** önbelleği temizle. Site HTML'i önbelleğe alıyor; hatim sayfası `no-store` gönderiyor ama iki istekte de `HIT` **çıkmadığını** kontrol et:
-   ```bash
-   curl -s -o /dev/null -D - https://someplus.work/ezan/hatim/ | grep -i cf-cache-status
-   ```
-   `HIT` çıkarsa Cloudflare'de `/ezan/hatim/*` ve `/api/ezan-hatim.php` için önbelleği atlayan bir kural gerekir; yoksa Almanya'daki kişi Türkçe sayfa görür.
-6. **Dene:** Türkçe hatim kur, başka dildeki telefonla aç, cüz al, yönetici bağlantısıyla sil. WhatsApp'ta önizlemeye bak (iPhone ve Android).
+3. nginx: `server/ezan-hatim/nginx-limit.conf` → `/etc/nginx/conf.d/ezan-hatim.conf`, `server/ezan-hatim/nginx-locations.conf` → `/etc/nginx/snippets/ezan-hatim.conf`, site dosyasında `location ~ \.php$` satırından önce `include snippets/ezan-hatim.conf;`, sonra `nginx -t && systemctl reload nginx`. Sitede `index` yalnız `index.html` olduğu için bu ayar olmadan sayfa açılmaz.
+4. Günlük görev: `server/ezan-hatim/cron` → `/etc/cron.d/ezan-hatim` (sahibi root, 0644). Sonucu: `journalctl -t ezan-hatim`.
+5. Cloudflare `no-store`'a uyuyor: `cf-cache-status` `BYPASS` olmalı, `HIT` olmamalı. 404 yanıtları birkaç dakika önbellekte kalır.
 
 Geri alma: site dosyasındaki `include` satırını kaldırıp nginx'i yeniden yükle. Veri `/var/lib/ezan-hatim/` içinde kalır.
 

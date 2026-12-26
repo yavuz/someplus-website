@@ -1,4 +1,8 @@
 # /etc/cron.d/ezan-hatim
 # Önce süresi dolanlar silinir (yedeklerden de), sonra günlük yedek alınır.
 # Araya && konmaz: okunamayan tek bir eski yedek, yeni yedek alınmasını durdurmasın.
-17 3 * * * www-data EZAN_HATIM_DB=/var/lib/ezan-hatim/hatim.sqlite php /var/www/someplus.work/server/ezan-hatim/manage.php cleanup; EZAN_HATIM_DB=/var/lib/ezan-hatim/hatim.sqlite php /var/www/someplus.work/server/ezan-hatim/manage.php backup
+# Sonuç: journalctl -t ezan-hatim
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+EZAN_HATIM_DB=/var/lib/ezan-hatim/hatim.sqlite
+17 3 * * * www-data (php /var/www/someplus.work/server/ezan-hatim/manage.php cleanup; php /var/www/someplus.work/server/ezan-hatim/manage.php backup) 2>&1 | logger -t ezan-hatim
