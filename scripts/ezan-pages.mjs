@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url));
-const SITE = 'https://someplus.work';
+const SITE = 'https://ezan.someplus.work';
+const COMPANY = 'https://someplus.work'; // tanıtım ve gizlilik sayfaları orada
+const UPDATED = '2026-12-27';
 
 export const LANGUAGES = {
   en: { name: 'English', locale: 'en_US' },
@@ -38,7 +40,10 @@ const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><
 
 const e = text => String(text).replace(/[&<>"']/g, sign => `&#${sign.charCodeAt(0)};`);
 const read = file => readFileSync(path.join(PUBLIC, file), 'utf8');
-export const address = (lang, page) => `${lang === 'tr' ? '' : `/${lang}`}/ezan/${page}/`;
+const prefix = lang => (lang === 'tr' ? '' : `/${lang}`);
+export const address = (lang, page) => `${prefix(lang)}/${page}/`;
+// Dosyanın public/ içindeki yeri. ezan.someplus.work adreslerini bu dosyalara nginx eşler (server/ezan-site/).
+export const file = (lang, page) => `${prefix(lang)}/ezan/${page}/index.html`.slice(1);
 
 function asset(file) {
   return `/${file}?v=${createHash('sha1').update(read(file)).digest('hex').slice(0, 10)}`;
@@ -196,7 +201,7 @@ ${fonts.map(font => `<link rel="preload" href="/ezan/fonts/${font}.woff2" as="fo
 <link rel="stylesheet" href="${asset('ezan/hatim/hatim.css')}">
 <link rel="stylesheet" href="${asset('ezan/pages/pages.css')}">
 <script src="/site-analytics.js" defer></script>
-<script src="https://stats.listln.com/script.js" defer data-website-id="1e26cc16-defc-4570-a7b8-d5c0213dbc12" data-domains="someplus.work" data-do-not-track="true" data-before-send="someplusBeforeTrack"></script>
+<script src="https://stats.listln.com/script.js" defer data-website-id="1e26cc16-defc-4570-a7b8-d5c0213dbc12" data-domains="ezan.someplus.work" data-do-not-track="true" data-before-send="someplusBeforeTrack"></script>
 <script src="${asset('ezan/store.js')}" defer></script>
 <script src="${asset(`ezan/pages/${kind ? 'card' : 'invite'}.js`)}" defer></script>
 </head>
@@ -213,7 +218,7 @@ ${fonts.map(font => `<link rel="preload" href="/ezan/fonts/${font}.woff2" as="fo
 </div></header>
 <main class="wrap">
 ${kind ? cardMain(kind, texts, links, lang) : inviteMain(texts, links)}
-<footer><a class="text-link" href="/privacy/ezan/${lang === 'tr' ? '' : '#en'}" target="_blank" rel="noopener">${e(common.privacyPolicy)}</a></footer>
+<footer><a class="text-link" href="${COMPANY}/privacy/ezan/${lang === 'tr' ? '' : '#en'}" target="_blank" rel="noopener">${e(common.privacyPolicy)}</a></footer>
 </main>
 <dialog class="sheet" id="languages" aria-labelledby="languages-title"><div class="sheet-body">
 <div class="sheet-head"><h2 id="languages-title">${e(common.language)}</h2><a class="icon-btn" id="languages-close" href="#" role="button" aria-label="${e(common.close)}">${icon('close')}</a></div>
@@ -228,6 +233,21 @@ ${Object.entries(LANGUAGES).map(([code, item]) =>
 `;
 }
 
+/** ezan.someplus.work/sitemap.xml: kart sayfaları, her biri öteki dilleriyle. */
+export function sitemap() {
+  const codes = Object.keys(LANGUAGES);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- scripts/ezan-pages.mjs üretti; elle değiştirme. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Object.keys(CARDS).flatMap(page => codes.map(lang => `<url>
+<loc>${SITE}${address(lang, page)}</loc>
+${codes.map(code => `<xhtml:link rel="alternate" hreflang="${code}" href="${SITE}${address(code, page)}"/>`).join('\n')}
+<lastmod>${UPDATED}</lastmod>
+</url>`)).join('\n')}
+</urlset>
+`;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const langs = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(LANGUAGES);
   const failed = [];
@@ -235,15 +255,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     try {
       if (!LANGUAGES[lang]) throw new Error(`${lang}: bilinmeyen dil`);
       for (const page of PAGES) {
-        const file = path.join(PUBLIC, address(lang, page), 'index.html');
+        const target = path.join(PUBLIC, file(lang, page));
         const html = render(lang, page);
-        mkdirSync(path.dirname(file), { recursive: true });
-        writeFileSync(file, html);
+        mkdirSync(path.dirname(target), { recursive: true });
+        writeFileSync(target, html);
       }
     } catch (error) {
       failed.push(error.message);
     }
   }
+  writeFileSync(path.join(PUBLIC, 'ezan/sitemap.xml'), sitemap());
   console.log(`${(langs.length - failed.length) * PAGES.length} sayfa yazıldı`);
   if (failed.length) {
     console.error(failed.join('\n'));

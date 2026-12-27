@@ -35,7 +35,7 @@ set_exception_handler(function (Throwable $e): void {
 function origin_allowed(): bool
 {
     $origin = $_SERVER['HTTP_ORIGIN'] ?? null;
-    if ($origin === null || in_array($origin, ['https://someplus.work', 'https://www.someplus.work'], true)) {
+    if ($origin === null || in_array($origin, ['https://ezan.someplus.work'], true)) {
         return true;
     }
     // Yerel sunucu ve önizleme: tarayıcı Host başlığını başka siteye uyduramaz.

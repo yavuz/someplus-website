@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../../api/ezan-hatim-lib.php';
 
-const HATIM_SITE = 'https://someplus.work';
+const HATIM_SITE = 'https://ezan.someplus.work';
 const HATIM_LOCALES = [
     'en' => 'en_US', 'tr' => 'tr_TR', 'ar' => 'ar_AR', 'de' => 'de_DE', 'bn' => 'bn_BD', 'fa' => 'fa_IR',
     'fr' => 'fr_FR', 'id' => 'id_ID', 'ur' => 'ur_PK', 'ms' => 'ms_MY', 'ru' => 'ru_RU',
@@ -63,7 +63,7 @@ $shareLang = $hatim && in_array($hatim['lang'], $languages, true) ? $hatim['lang
 $shareTexts = $shareLang === $lang ? $texts : hatim_texts($shareLang);
 $ogTitle = $hatim ? (string) $hatim['title'] : $texts['hatim']['createTitle'];
 $ogDescription = $hatim ? $shareTexts['hatim']['previewDescription'] : $texts['hatim']['createIntro'];
-$ogUrl = HATIM_SITE . '/ezan/hatim/' . ($hatim ? '?k=' . rawurlencode($code) : '');
+$ogUrl = HATIM_SITE . '/hatim/' . ($hatim ? '?k=' . rawurlencode($code) : '');
 
 $nonce = base64_encode(random_bytes(18));
 http_response_code(['notFound' => 404, 'unavailable' => 503][$view] ?? 200);
@@ -159,7 +159,7 @@ $message = [
 })();
 </script>
 <script src="/site-analytics.js" defer></script>
-<script src="https://stats.listln.com/script.js" defer data-website-id="1e26cc16-defc-4570-a7b8-d5c0213dbc12" data-domains="someplus.work" data-do-not-track="true" data-before-send="someplusBeforeTrack"></script>
+<script src="https://stats.listln.com/script.js" defer data-website-id="1e26cc16-defc-4570-a7b8-d5c0213dbc12" data-domains="ezan.someplus.work" data-do-not-track="true" data-before-send="someplusBeforeTrack"></script>
 <script src="<?= asset('hatim.js') ?>" defer></script>
 </head>
 <body>

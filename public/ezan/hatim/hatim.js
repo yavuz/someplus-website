@@ -8,9 +8,9 @@
   const rtl = root.dir === 'rtl';
 
   const API = '/api/ezan-hatim.php';
-  const PAGE = '/ezan/hatim/';
+  const PAGE = '/hatim/';
   const EMAIL = 'info@someplus.work';
-  const PRIVACY = lang === 'tr' ? '/privacy/ezan/#hatim' : '/privacy/ezan/#hatim-en';
+  const PRIVACY = `https://someplus.work/privacy/ezan/#hatim${lang === 'tr' ? '' : '-en'}`;
   // "hatim" kampanyası: App Store Connect ve Play Console'da bu sayfadan gelen indirmeler görünsün.
   const APP_STORE = 'https://apps.apple.com/app/apple-store/id713708943?pt=107666803&ct=hatim&mt=8';
   const PLAY_STORE = 'https://play.google.com/store/apps/details?id=co.yapps.ezan&referrer=utm_source%3Dhatim%26utm_medium%3Dweb%26utm_campaign%3Dhatim';
@@ -923,7 +923,7 @@
     image.src = '/images/ezan/icon.png';
     await Promise.all([
       image.decode(),
-      document.fonts.load(`700 32px ${family}`, 'someplus.work/ezan'),
+      document.fonts.load(`700 32px ${family}`, 'ezan.someplus.work'),
       ...blocks.map(block => document.fonts.load(`${block.weight} ${block.size}px ${block.family}`, block.text)),
     ].map(job => job.catch(() => {})));
 
@@ -1030,7 +1030,7 @@
     }
 
     rule(1178, 0, 290);
-    const address = 'someplus.work/ezan';
+    const address = 'ezan.someplus.work';
     ctx.font = `700 32px ${family}`;
     ctx.direction = 'ltr';
     ctx.textAlign = 'left';

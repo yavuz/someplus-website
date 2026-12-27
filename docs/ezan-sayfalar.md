@@ -4,14 +4,22 @@ Ezan uygulamasından giden bağlantıların açıldığı sayfalar. Ürün karar
 
 ## Adresler
 
+Sayfalar **`https://ezan.someplus.work`** altında. 27 Aralık 2026'da `someplus.work/ezan/…` adreslerinden taşındı; eskileri 301 ile yenisine gider.
+
 | Sayfa | Türkçe | Öteki 10 dil |
 |---|---|---|
-| Kart | `/ezan/cuma/`, `/ezan/kandil/`, `/ezan/ramazan/`, `/ezan/bayram/` | `/<dil>/ezan/<tür>/` (tür adı çevrilmez) |
-| Davet | `/ezan/ekle/#n=…` | `/<dil>/ezan/ekle/#n=…` |
-| TV kodu | `/ezan/tv/` | `/en/ezan/tv/` (yalnız İngilizce) |
-| Uygulamayı paylaş | `/ezan/get/` | `/en/ezan/get/` (yalnız İngilizce) |
+| Kart | `/cuma/`, `/kandil/`, `/ramazan/`, `/bayram/` | `/<dil>/<tür>/` (tür adı çevrilmez) |
+| Davet | `/ekle/#n=…` | `/<dil>/ekle/#n=…` |
+| Hatim | `/hatim/` | `/hatim/?l=<dil>` |
+| TV kodu | `/tv/` | `/en/tv/` (yalnız İngilizce) |
+| Uygulamayı paylaş | `/get/` | `/en/get/` (yalnız İngilizce) |
+| Kök (kartların altında yazan adres) | `someplus.work/ezan/` | `someplus.work/en/ezan/`; tarayıcı diline göre 302 |
+
+`someplus.work`'te kalanlar: tanıtım (`/ezan/`), gizlilik (`/privacy/ezan/`), Kur'an sesleri (`/ezan/audio/`) ve `/ezan/get/`. Sonuncusu yönlendirilmez, 5.6.5'e kadarki uygulamalar onu paylaşıyor; **silinmez**.
 
 Diller: `en, tr, ar, de, bn, fa, fr, id, ur, ms, ru`. Sağdan sola: `ar, fa, ur`.
+
+Dosyalar repoda eski yerinde (`public/ezan/<ad>/`, `public/<dil>/ezan/<ad>/`); kısa adresleri bu dosyalara nginx eşler. Yerel sunucuda sayfa `/ezan/cuma/` adresinde açılır ama içindeki dil ve kart bağlantıları yalnız canlıda çalışır.
 
 ## Dosyalar
 
@@ -20,11 +28,14 @@ Diller: `en, tr, ar, de, bn, fa, fr, id, ur, ms, ru`. Sağdan sola: `ar, fa, ur`
 | `scripts/ezan-pages.mjs` | 55 kart ve davet sayfasını üretir (`npm run ezan:pages`). Üretilen `index.html` dosyaları commit edilir, elle değiştirilmez |
 | `scripts/ezan-app-texts.mjs` | Uygulamadaki kart mesajlarını ve renk adlarını `i18n/<dil>.json` → `app` bölümüne aktarır |
 | `public/ezan/pages/pages.css`, `card.js`, `invite.js` | Sayfaların stili ve davranışı. Temel stil `public/ezan/hatim/hatim.css`'ten gelir |
-| `public/ezan/store.js` | Kampanya etiketli mağaza bağlantıları; `/ezan/get/` ve `/ezan/tv/` yönlendirmesi |
-| `components/ezan-get.tsx` | `/ezan/get/` ve `/ezan/tv/` (Next.js) |
+| `public/ezan/store.js` | Kampanya etiketli mağaza bağlantıları; `/get/` ve `/tv/` yönlendirmesi |
+| `components/ezan-get.tsx` | `/get/` ve `/tv/` (Next.js) |
+| `public/ezan/sitemap.xml`, `robots.txt` | Yeni adresin site haritası (üretilir) ve robots dosyası |
 | `public/ezan/i18n/<dil>.json` | Metinler: `common`, `card`, `invite`, `app` (`hatim` hatim sayfasının) |
 | `public/.well-known/` | iPhone ve Android'in bağlantıyı uygulamada açmasını sağlayan dosyalar |
-| `server/ezan-links/nginx-locations.conf` | `.well-known` için nginx ayarı |
+| `server/ezan-site/nginx-site.conf` | `ezan.someplus.work` sitesinin tamamı; listede olmayan her yol 404 |
+| `server/ezan-site/nginx-moved.conf` | `someplus.work`'teki eski adreslerin yönlendirmesi |
+| `server/ezan-site/nginx-limit.conf` | Hatim için hız sınırı |
 
 Kart ve davet sayfaları Next.js değil: ortak yerleşimde `<html lang="tr">` sabit, bu sayfalar 11 dilde ve sağdan sola da açılıyor. Hatim sayfası gibi düz HTML, CSS ve JavaScript.
 
@@ -37,7 +48,7 @@ Kart ve davet sayfaları Next.js değil: ortak yerleşimde `<html lang="tr">` sa
 
 ## Davet sayfası
 
-`https://someplus.work/ezan/ekle/#n=Yavuz&c=İstanbul&cc=TR&lat=41.0&lon=29.0&tz=Europe/Istanbul&m=turkey`
+`https://ezan.someplus.work/ekle/#n=Yavuz&c=İstanbul&cc=TR&lat=41.0&lon=29.0&tz=Europe/Istanbul&m=turkey`
 
 **Biçim donmuştur; giden bağlantılar sonradan değiştirilemez.** Değerler `URLSearchParams` biçiminde (`encodeURIComponent`) yazılır. Bilinmeyen anahtar yok sayılır.
 
@@ -77,18 +88,16 @@ App Store Connect bir kampanyayı en az 5 indirmeden sonra gösterir.
 
 ## Yayın
 
-**27 Aralık 2026'da canlıya alındı** (`01c3d3f`). nginx: `/etc/nginx/snippets/ezan-links.conf` ve site dosyasında tek `include`. Eski dosyalar sunucuda `/root/ezan-sayfalar-yedek-20261227/` (`out-ezan.tgz`, `nginx-someplus.work`, `commit.txt`).
+Sunucuda: `/etc/nginx/sites-available/ezan.someplus.work` (yeni site), `/etc/nginx/snippets/ezan-moved.conf` (site dosyasında tek `include`), `/etc/nginx/conf.d/ezan-hatim.conf` (hız sınırı). DNS ve sertifika için iş yok: Cloudflare'deki `*.someplus.work` kaydı ve sertifikası bu adresi kapsar.
 
-Geri alma: `cd /var/www/someplus.work && tar xzf /root/ezan-sayfalar-yedek-20261227/out-ezan.tgz` eski `out/ezan`, `out/en/ezan/get` ve `sitemap.xml` dosyalarını geri koyar; yeni klasörler ayrıca silinir. nginx için yedekteki dosyayı geri kopyala, `nginx -t && systemctl reload nginx`.
-
-Sonraki güncellemeler:
-
-Sunucuda `npm run build` çalıştırma (`out/demo` ve `out/games` yalnız canlıda). Kart ve davet sayfaları derleme istemez; `get`, `tv` ve `sitemap.xml` yerelde derlenip kopyalanır.
+Sunucuda `npm run build` çalıştırma (`out/demo` ve `out/games` yalnız canlıda). Kart, davet ve hatim sayfaları derleme istemez; `get`, `tv` ve `sitemap.xml` yerelde derlenip kopyalanır.
 
 1. Yerelde: `npm run ezan:pages` (değişiklik kalmamalı), testler, `npm run build`.
-2. Commit'i sunucuya gönder (`docs/ezan-hatim.md` içindeki yol), sonra `public/` altındaki yeni dosyalar `out/` içine: `ezan/{cuma,kandil,ramazan,bayram,ekle,pages,hatim,i18n}`, `ezan/store.js`, 10 dilin `<dil>/ezan/` klasörü, `.well-known/`.
+2. Commit'i sunucuya gönder, sonra `public/` altındaki yeni dosyalar `out/` içine: `ezan/{cuma,kandil,ramazan,bayram,ekle,pages,hatim,i18n}`, `ezan/{store.js,sitemap.xml,robots.txt}`, 10 dilin `<dil>/ezan/` klasörü, `.well-known/`, `site-analytics.js`.
 3. Yerel `out/` içinden: `ezan/get/`, `ezan/tv/`, `en/ezan/get/`, `en/ezan/tv/`, `sitemap.xml` ve bu sayfaların istediği, sunucuda olmayan `_next/static` dosyaları.
-4. nginx: `server/ezan-links/nginx-locations.conf` → `/etc/nginx/snippets/ezan-links.conf`; site dosyasında `location ~ /\.` satırından önce `include snippets/ezan-links.conf;`, sonra `nginx -t && systemctl reload nginx`.
-5. Cloudflare HTML'i önbelleğe alıyor (30 dakikadan uzun): değişen adresleri Cloudflare panelinden temizle ya da önbelleğin düşmesini bekle. Yeni adreslerde sorun olmaz.
+4. nginx dosyaları değiştiyse yerlerine kopyala, `nginx -t && systemctl reload nginx`.
+5. Cloudflare HTML'i önbelleğe alıyor (30 dakikadan uzun): değişen adresleri Cloudflare panelinden temizle ya da önbelleğin düşmesini bekle.
    Cloudflare sayfalara kendi bot denetimini ve ölçüm betiğini ekler; sayfaların CSP'si ikisini de çalıştırmaz, konsoldaki iki hata bundandır.
-6. Kontrol: iki `.well-known` adresi 200 ve `application/json`; Apple'ın gördüğü hâl `https://app-site-association.cdn-apple.com/a/v1/someplus.work`; Google'ın denetleyicisi `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://someplus.work&relation=delegate_permission/common.handle_all_urls`.
+6. Kontrol: iki `.well-known` adresi 200 ve `application/json`; Apple'ın gördüğü hâl `https://app-site-association.cdn-apple.com/a/v1/ezan.someplus.work`; Google'ın denetleyicisi `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://ezan.someplus.work&relation=delegate_permission/common.handle_all_urls`.
+
+Geri alma: taşımadan önceki dosyalar sunucuda `/root/ezan-tasima-yedek-20261227/` (`out-ezan.tgz`, nginx dosyaları, `commit.txt`). `tar xzf` ile `out/` geri gelir, nginx dosyaları yerlerine kopyalanır, `sites-enabled/ezan.someplus.work` silinir, `nginx -t && systemctl reload nginx`. 5.7 yayındaysa geri alınmaz: uygulama yeni adresleri kullanır.

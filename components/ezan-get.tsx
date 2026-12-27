@@ -15,7 +15,8 @@ const copy = {
     description:
       "Bulunduğun yerin doğru namaz vakitleri, canlı kıble pusulası, Kur’an-ı Kerim, dualar ve zikirmatik. iPhone, Apple Watch ve Android için ücretsiz.",
     redirecting: "Mağazaya yönlendiriliyorsun…",
-    landing: "/ezan/",
+    landing: "https://someplus.work/ezan/",
+    site: "https://ezan.someplus.work/",
     more: "Uygulama hakkında",
   },
   en: {
@@ -23,12 +24,14 @@ const copy = {
     description:
       "Accurate prayer times for your location, a live Qibla compass, the Holy Quran, duas and a dhikr counter. Free for iPhone, Apple Watch and Android.",
     redirecting: "Taking you to the store…",
-    landing: "/en/ezan/",
+    landing: "https://someplus.work/en/ezan/",
+    site: "https://ezan.someplus.work/en/",
     more: "About the app",
   },
 } as const;
 
-/** `get`: "Share the app" in the apps. `tv`: the QR code on the Apple TV and Android TV panel. */
+/** Served as ezan.someplus.work/get/ and /tv/ (server/ezan-site/). someplus.work/ezan/get/ stays too: apps up to 5.6.5 share it.
+ * `get`: "Share the app" in the apps. `tv`: the QR code on the Apple TV and Android TV panel. */
 export type EzanGetPageName = "get" | "tv";
 
 // The web server lets browsers keep .js files for 30 days, so the address changes with the content.
@@ -50,7 +53,7 @@ export function ezanGetMetadata(locale: Locale, page: EzanGetPageName = "get"): 
     openGraph: {
       title: t.title,
       description: t.description,
-      url: `${t.landing}${page}`,
+      url: `${t.site}${page}/`,
       images: [{ url: "/images/ezan/icon.png", width: 512, height: 512, alt: "Ezan" }],
     },
     twitter: {

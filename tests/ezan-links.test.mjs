@@ -19,7 +19,7 @@ function run({ agent = MAC, touch = 0, search = '', redirect, umami } = {}) {
     window, URLSearchParams, setTimeout: task => timers.push(task),
     navigator: { userAgent: agent, maxTouchPoints: touch },
     location: { search, replace: url => calls.push(url) },
-    document: { currentScript: { dataset: redirect ? { redirect, landing: '/ezan/' } : {} } },
+    document: { currentScript: { dataset: redirect ? { redirect, landing: 'https://someplus.work/ezan/' } : {} } },
     addEventListener: (name, task) => { events[name] = task; },
   };
   vm.runInNewContext(read('public/ezan/store.js'), context);
@@ -55,7 +55,7 @@ test('each device goes to its own place, with the page as campaign', async () =>
     [{ agent: IPHONE }, /^https:\/\/apps\.apple\.com\/.*[?&]ct=tv&/],
     [{ agent: MAC, touch: 5 }, /^https:\/\/apps\.apple\.com\/.*[?&]ct=tv&/],
     [{ agent: ANDROID }, /^https:\/\/play\.google\.com\/.*utm_campaign%3Dtv$/],
-    [{ agent: MAC }, /^\/ezan\/$/],
+    [{ agent: MAC }, /^https:\/\/someplus\.work\/ezan\/$/],
   ]) {
     const page = run({ ...options, redirect: 'tv' });
     assert.deepEqual(page.calls, [], 'leaves only after the visit is counted');
@@ -82,6 +82,8 @@ test('the redirect does not depend on analytics', async () => {
 test('get and tv pages exist in Turkish and English and load the script', () => {
   const component = read('components/ezan-get.tsx');
   assert.match(component, /data-redirect=\{page\} data-landing=\{t\.landing\}/);
+  // Sayfalar ezan.someplus.work'te açılır; tanıtım sayfası orada yok.
+  assert.deepEqual([...component.matchAll(/landing: "(.*?)"/g)].map(match => match[1]), ['https://someplus.work/ezan/', 'https://someplus.work/en/ezan/']);
   for (const [path, locale] of [['app/ezan/tv', 'tr'], ['app/en/ezan/tv', 'en']]) {
     assert.match(read(`${path}/page.tsx`), new RegExp(`<EzanGetPage locale="${locale}" page="tv" />`));
   }
@@ -99,10 +101,10 @@ test('Apple opens invitations and the four cards in the app, and nothing else', 
   const rules = details[0].components.map(rule => new RegExp(`^${rule['/'].replace(/[.]/g, '\\.').replace(/\?/g, '.').replace(/\*/g, '.*')}$`));
   const opens = path => rules.some(rule => rule.test(path));
   for (const page of ['ekle', 'cuma', 'kandil', 'ramazan', 'bayram']) {
-    assert.ok(opens(`/ezan/${page}/`), page);
-    for (const lang of ['en', 'ar', 'de', 'bn', 'fa', 'fr', 'id', 'ur', 'ms', 'ru']) assert.ok(opens(`/${lang}/ezan/${page}/`), `${lang} ${page}`);
+    assert.ok(opens(`/${page}/`), page);
+    for (const lang of ['en', 'ar', 'de', 'bn', 'fa', 'fr', 'id', 'ur', 'ms', 'ru']) assert.ok(opens(`/${lang}/${page}/`), `${lang} ${page}`);
   }
-  for (const path of ['/', '/ezan/', '/en/ezan/', '/ezan/hatim/', '/ezan/get/', '/ezan/tv/', '/en/ezan/tv/', '/privacy/ezan/', '/ezan/cumartesi/']) {
+  for (const path of ['/', '/en/', '/hatim/', '/get/', '/en/get/', '/tv/', '/en/tv/', '/cumartesi/', '/api/ezan-hatim.php']) {
     assert.ok(!opens(path), path);
   }
 });

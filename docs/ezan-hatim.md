@@ -1,4 +1,4 @@
-# Ortak hatim (`/ezan/hatim/`)
+# Ortak hatim (`ezan.someplus.work/hatim/`)
 
 Ezan uygulamasının ortak hatim sayfası: biri hatim başlatır, bağlantıyı gruba yollar, herkes üye olmadan cüz alır.
 Ürün kararları Ezan deposunda: `docs/plans/2026-12-27-paylasim-aile-hatim-plan.md`, bölüm 1.
@@ -26,7 +26,7 @@ Ezan uygulamasının ortak hatim sayfası: biri hatim başlatır, bağlantıyı 
 
 ## Bağlantılar
 
-- Hatim: `https://someplus.work/ezan/hatim/?k=<kod>`; kurulum aynı adresin kodsuz hâli.
+- Hatim: `https://ezan.someplus.work/hatim/?k=<kod>`; kurulum aynı adresin kodsuz hâli.
 - Yönetici: `…/?k=<kod>#y=<anahtar>`. `#` sonrası sunucuya gitmez. Sayfa anahtarı `localStorage` içine alır ve adresten hemen siler; yoksa adres çubuğunu kopyalayan yönetici, anahtarı da gruba yollar.
 - Kod yolda değil parametrede: `site-analytics.js` parametreleri siler, yolu gönderir. `<title>` hatmin adını **taşımaz**, analitik sayfa başlığını da gönderir.
 
@@ -69,7 +69,7 @@ Kurallar:
 - `endDate` bugünden en çok 1 yıl sonrası (saat dilimi payı için UTC'ye göre dün de kabul).
 - Kod 10 karakter (`random_int`, karışan harfler yok). Yönetici anahtarı 32 hex; veritabanında yalnız SHA-256'sı.
 - Cihaz çerezi `ezan_hatim`: yalnız `claim` sırasında konur; `HttpOnly`, `SameSite=Lax`, `Path=/api/ezan-hatim.php`, 400 gün, yerel adres dışında `Secure`. Veritabanında `sha256(kod:çerez)` durur, hatimler birbirine bağlanamaz.
-- `Origin` başlığı varsa kendi alan adımız olmalı.
+- `Origin` başlığı varsa `https://ezan.someplus.work` olmalı.
 
 ## Veritabanı
 
@@ -102,11 +102,11 @@ Kurulum bir kez yapıldı; yeni sunucuda sırası:
    install -d -o www-data -g www-data -m 0750 /var/lib/ezan-hatim
    sudo -u www-data EZAN_HATIM_DB=/var/lib/ezan-hatim/hatim.sqlite php /var/www/someplus.work/server/ezan-hatim/manage.php init
    ```
-3. nginx: `server/ezan-hatim/nginx-limit.conf` → `/etc/nginx/conf.d/ezan-hatim.conf`, `server/ezan-hatim/nginx-locations.conf` → `/etc/nginx/snippets/ezan-hatim.conf`, site dosyasında `location ~ \.php$` satırından önce `include snippets/ezan-hatim.conf;`, sonra `nginx -t && systemctl reload nginx`. Sitede `index` yalnız `index.html` olduğu için bu ayar olmadan sayfa açılmaz.
+3. nginx: `server/ezan-site/` içindeki üç dosya (`docs/ezan-sayfalar.md`, Yayın). `someplus.work` üzerindeki API ve hatim adresi kapalıdır: sayfa yönlenir, API 404 verir.
 4. Günlük görev: `server/ezan-hatim/cron` → `/etc/cron.d/ezan-hatim` (sahibi root, 0644). Sonucu: `journalctl -t ezan-hatim`.
 5. Cloudflare `no-store`'a uyuyor: `cf-cache-status` `BYPASS` olmalı, `HIT` olmamalı. 404 yanıtları birkaç dakika önbellekte kalır.
 
-Geri alma: site dosyasındaki `include` satırını kaldırıp nginx'i yeniden yükle. Veri `/var/lib/ezan-hatim/` içinde kalır.
+Kapatmak: `sites-available/ezan.someplus.work` içindeki `/hatim/` ve `/api/ezan-hatim.php` bölümlerini kaldırıp nginx'i yeniden yükle. Veri `/var/lib/ezan-hatim/` içinde kalır.
 
 ## Yönetim
 

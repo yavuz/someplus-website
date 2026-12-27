@@ -492,7 +492,7 @@
   }
 
   function footer(ctx, type, color) {
-    const address = `someplus.work/${lang === 'tr' ? '' : 'en/'}ezan`;
+    const address = 'ezan.someplus.work';
     const pieces = [
       ['600 11.5px', 'Ezan', 0.6], ['400 11.5px', '·', 0], ['400 11px', address, 0],
     ].map(([font, text, tracking]) => {
@@ -523,7 +523,7 @@
       label: typeface(boot.label.toLocaleUpperCase(lang)),
       message: typeface(message),
       signature: typeface(signature),
-      footer: typeface('Ezan · someplus.work/en/ezan'),
+      footer: typeface('Ezan · ezan.someplus.work'),
     };
     // Yazı tipi inmeden çizilen kart yedek yazı tipiyle kalır.
     await Promise.all([['label', 600], ['message', 700], ['signature', 500], ['footer', 400]]

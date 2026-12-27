@@ -1,11 +1,11 @@
 /*
  * Ezan mağaza bağlantıları: hangi sayfanın indirme getirdiği App Store Connect (pt + ct) ve
- * Play Console'da (referrer) görünsün. Kart, davet, /ezan/get/ ve /ezan/tv/ sayfaları kullanır.
+ * Play Console'da (referrer) görünsün. Kart, davet, /get/ ve /tv/ sayfaları kullanır.
  *
  *   const from = ezanStore.campaign({ source: 'web', medium: 'web', campaign: 'cuma' });
  *   ezanStore.appStore(from); ezanStore.playStore(from);
  *
- * Yönlendirme sayfaları: <script src="/ezan/store.js" data-redirect="tv" data-landing="/ezan/"></script>
+ * Yönlendirme sayfaları: <script src="/ezan/store.js" data-redirect="tv" data-landing="https://someplus.work/ezan/"></script>
  */
 (() => {
   'use strict';

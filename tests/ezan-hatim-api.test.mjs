@@ -313,13 +313,13 @@ test('kaynak, yöntem, tür ve gövde denetimi', async () => {
   const { code } = await create();
   const state = { op: 'state', code };
   const origin = (Origin, extra = {}) => request(state, { headers: { Origin, ...extra } });
-  for (const bad of ['https://evil.example', 'null', 'https://someplus.work.evil.example', 'http://127.0.0.1:1']) {
+  for (const bad of ['https://evil.example', 'null', 'https://ezan.someplus.work.evil.example', 'https://someplus.work', 'http://127.0.0.1:1']) {
     const res = await origin(bad);
     assert.equal(res.status, 403);
     assert.deepEqual(res.json, { error: 'bad_origin' });
   }
   assert.equal((await origin(`http://127.0.0.1:${main.port}`)).status, 200);
-  assert.equal((await origin('https://someplus.work')).status, 200);
+  assert.equal((await origin('https://ezan.someplus.work')).status, 200);
 
   for (const method of ['GET', 'PUT', 'OPTIONS']) {
     const res = await request(undefined, { method });
@@ -372,7 +372,7 @@ test('cihaz çerezi', async () => {
   assert.match(cookie, /; SameSite=Lax/i);
   assert.doesNotMatch(cookie, /; secure/i);
 
-  const headers = { Cookie: `ezan_hatim=${value}`, Host: 'someplus.work' };
+  const headers = { Cookie: `ezan_hatim=${value}`, Host: 'ezan.someplus.work' };
   const second = await claim(code, [2], 'Ali', { headers });
   assert.match(second.headers['set-cookie'][0], new RegExp(`^ezan_hatim=${value};.*; secure`, 'i'));
   assert.deepEqual(second.json.juz.slice(0, 2).map((item) => item.mine), [true, true]);

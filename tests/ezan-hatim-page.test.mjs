@@ -146,8 +146,8 @@ test('the preview shows the khatm in its own language, escaped, but the title ne
   assert.equal(html.split('Dedem').length, 2);
   assert.equal(meta(html, 'og:description'), texts('tr').hatim.previewDescription);
   assert.equal(meta(html, 'og:locale'), 'tr_TR');
-  assert.equal(meta(html, 'og:url'), `https://someplus.work/ezan/hatim/?k=${code}`);
-  assert.equal(meta(html, 'og:image'), 'https://someplus.work/images/ezan/icon.png');
+  assert.equal(meta(html, 'og:url'), `https://ezan.someplus.work/hatim/?k=${code}`);
+  assert.equal(meta(html, 'og:image'), 'https://ezan.someplus.work/images/ezan/icon.png');
   assert.equal(meta(html, 'twitter:card'), 'summary');
   assert.equal(meta(html, 'apple-itunes-app'), 'app-id=713708943');
   const boot = bootOf(html);
@@ -201,7 +201,7 @@ test('analytics loads once, after the script that hides the admin key', async ()
   assert.equal(html.split('src="/site-analytics.js"').length, 2);
   assert.equal(html.split('src="https://stats.listln.com/script.js"').length, 2);
   assert.ok(html.indexOf('ezanHatimAdmin:') > 0 && html.indexOf('ezanHatimAdmin:') < guard && guard < tracker);
-  assert.match(html, /data-domains="someplus\.work" data-do-not-track="true" data-before-send="someplusBeforeTrack"/);
+  assert.match(html, /data-domains="ezan\.someplus\.work" data-do-not-track="true" data-before-send="someplusBeforeTrack"/);
 });
 
 test('the admin key moves from the address to storage', async () => {
@@ -213,7 +213,7 @@ test('the admin key moves from the address to storage', async () => {
     const calls = [];
     vm.runInNewContext(source, {
       window, URLSearchParams, Event,
-      location: { hash, search: `?k=${code}&l=tr`, pathname: '/ezan/hatim/' },
+      location: { hash, search: `?k=${code}&l=tr`, pathname: '/hatim/' },
       history: { state: null, replaceState: (state, title, url) => calls.push(url) },
       localStorage: storage, dispatchEvent() {}, addEventListener() {},
     });
@@ -222,7 +222,7 @@ test('the admin key moves from the address to storage', async () => {
   const saved = {};
   const ok = open(`#y=${key}`, { setItem: (name, value) => { saved[name] = value; } });
   assert.deepEqual(saved, { [`ezanHatimAdmin:${code}`]: key });
-  assert.deepEqual(ok.calls, [`/ezan/hatim/?k=${code}&l=tr`]);
+  assert.deepEqual(ok.calls, [`/hatim/?k=${code}&l=tr`]);
 
   const blocked = open(`#y=${key}`, { setItem() { throw new Error('kapalı'); } });
   assert.equal(blocked.window.ezanHatimKeys[code], key);
@@ -236,10 +236,10 @@ test('the admin key moves from the address to storage', async () => {
 test('analytics receives neither the code nor the admin key', () => {
   const window = {};
   vm.runInNewContext(read('public/site-analytics.js'), { window, URL, URLSearchParams });
-  const address = 'https://someplus.work/ezan/hatim/?k=abcdefgh23&l=tr#y=0123456789abcdef0123456789abcdef';
+  const address = 'https://ezan.someplus.work/hatim/?k=abcdefgh23&l=tr#y=0123456789abcdef0123456789abcdef';
   const sent = window.someplusBeforeTrack('event', { url: address, referrer: address, title: 'Ortak hatim · Ezan' });
-  assert.equal(sent.url, 'https://someplus.work/ezan/hatim/');
-  assert.equal(sent.referrer, 'https://someplus.work/ezan/hatim/');
+  assert.equal(sent.url, 'https://ezan.someplus.work/hatim/');
+  assert.equal(sent.referrer, 'https://ezan.someplus.work/hatim/');
   assert.doesNotMatch(JSON.stringify(sent), /abcdefgh23|0123456789abcdef/);
 });
 

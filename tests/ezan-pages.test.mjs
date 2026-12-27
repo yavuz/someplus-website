@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
-import { address, CARDS, LANGUAGES, PAGES, render } from '../scripts/ezan-pages.mjs';
+import { address, CARDS, file, LANGUAGES, PAGES, render, sitemap } from '../scripts/ezan-pages.mjs';
 
 const read = path => readFileSync(new URL(`../public/${path}`, import.meta.url), 'utf8');
-const SITE = 'https://someplus.work';
+const SITE = 'https://ezan.someplus.work';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 Version/18.5 Mobile/15E148 Safari/604.1';
 const ANDROID = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36';
 const EXAMPLE = '#n=Yavuz&c=İstanbul&cc=TR&lat=41.0&lon=29.0&tz=Europe/Istanbul&m=turkey';
@@ -16,7 +16,7 @@ for (const lang of Object.keys(LANGUAGES)) {
   test(`${lang}: beş sayfa güncel, dili ve adresleri doğru`, () => {
     for (const page of PAGES) {
       const path = address(lang, page);
-      const html = read(`${path.slice(1)}index.html`);
+      const html = read(file(lang, page));
       assert.ok(html === render(lang, page), `${path} eski: npm run ezan:pages`);
 
       const rtl = ['ar', 'fa', 'ur'].includes(lang);
@@ -34,7 +34,7 @@ for (const lang of Object.keys(LANGUAGES)) {
         assert.deepEqual(canonical, [SITE + path]);
         assert.deepEqual(alternates, {
           ...Object.fromEntries(Object.keys(LANGUAGES).map(code => [code, SITE + address(code, page)])),
-          'x-default': `${SITE}/en/ezan/${page}/`,
+          'x-default': `${SITE}/en/${page}/`,
         });
         assert.doesNotMatch(html, /noindex/);
       } else {
@@ -49,9 +49,18 @@ for (const lang of Object.keys(LANGUAGES)) {
   });
 }
 
+test('adresler kısa ve donmuş, site haritası güncel', () => {
+  assert.deepEqual([address('tr', 'cuma'), address('de', 'cuma'), address('ur', 'ekle')], ['/cuma/', '/de/cuma/', '/ur/ekle/']);
+  assert.ok(read('ezan/sitemap.xml') === sitemap(), 'sitemap.xml eski: npm run ezan:pages');
+  const listed = [...sitemap().matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+  assert.equal(new Set(listed).size, 44);
+  assert.ok(listed.every(url => url.startsWith(`${SITE}/`) && !url.includes('ekle')));
+  assert.match(read('ezan/robots.txt'), /^Sitemap: https:\/\/ezan\.someplus\.work\/sitemap\.xml$/m);
+});
+
 test('her sayfa öteki dillere ve öteki üç karta düz bağlantı verir', () => {
   for (const page of PAGES) {
-    const html = read(`${address('de', page).slice(1)}index.html`);
+    const html = read(file('de', page));
     for (const code of Object.keys(LANGUAGES)) assert.ok(html.includes(`<a href="${address(code, page)}"`), `${page} → ${code}`);
     if (CARDS[page]) for (const other of Object.keys(CARDS)) assert.ok(html.includes(`<li><a href="${address('de', other)}"`));
   }
