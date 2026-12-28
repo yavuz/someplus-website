@@ -4,29 +4,37 @@ import { EzanPage } from "@/components/ezan-page";
 const description =
   "Accurate prayer times for your location, a live Qibla compass, the Holy Quran, duas and a dhikr counter. Free for iPhone, Apple Watch and Android.";
 
+const title = "Ezan: Prayer Times, Qibla Compass and Quran App";
+const image = { url: "/images/app-pages/og/ezan-en.png", width: 1200, height: 630, alt: title };
+
 export const metadata: Metadata = {
-  title: "Ezan – Prayer Times & Qibla",
+  title: { absolute: title },
   description,
   alternates: {
-    canonical: "/en/ezan",
+    canonical: "https://someplus.work/en/ezan/",
     languages: {
-      tr: "/ezan",
-      en: "/en/ezan",
+      tr: "https://someplus.work/ezan/",
+      en: "https://someplus.work/en/ezan/",
+      "x-default": "https://someplus.work/en/ezan/",
     },
   },
   openGraph: {
-    title: "Ezan – Prayer Times & Qibla",
+    type: "website",
+    siteName: "someplus.work",
+    locale: "en_US",
+    url: "https://someplus.work/en/ezan/",
+    title,
     description,
-    images: [{ url: "/images/ezan/icon.png", width: 512, height: 512, alt: "Ezan" }],
+    images: [image],
   },
   twitter: {
-    card: "summary",
-    title: "Ezan – Prayer Times & Qibla",
+    card: "summary_large_image",
+    title,
     description,
-    images: ["/images/ezan/icon.png"],
+    images: [image.url],
   },
   other: {
-    "apple-itunes-app": "app-id=713708943",
+    "apple-itunes-app": "app-id=713708943, affiliate-data=pt=107666803&ct=web-ezan-en",
   },
 };
 

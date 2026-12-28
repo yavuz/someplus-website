@@ -1,0 +1,118 @@
+# Ortak hatim (`ezan.someplus.work/hatim/`)
+
+Ezan uygulamasının ortak hatim sayfası: biri hatim başlatır, bağlantıyı gruba yollar, herkes üye olmadan cüz alır.
+Ürün kararları Ezan deposunda: `docs/plans/2026-12-27-paylasim-aile-hatim-plan.md`, bölüm 1.
+
+## Dosyalar
+
+| Dosya | İş |
+|---|---|
+| `public/ezan/hatim/index.php` | Sayfa. Dili seçer, Open Graph etiketlerini hatmin adıyla basar |
+| `public/ezan/hatim/hatim.js`, `hatim.css` | Arayüz |
+| `public/api/ezan-hatim.php` | API (JSON POST) |
+| `public/api/ezan-hatim-lib.php` | Veritabanı, doğrulama, dil yardımcıları; API, sayfa ve komut betiği kullanır |
+| `server/ezan-hatim/manage.php` | Komut satırı: `init`, `cleanup`, `backup`, `restore`, `show`, `delete`, `stats`. Web kökünün dışında durur |
+| `public/ezan/i18n/<dil>.json` | 11 dilin metinleri (`common`, `hatim`). Tek kaynak |
+| `public/ezan/fonts/` | OFL yazı tipleri |
+| `tests/ezan-hatim-*.test.mjs` | Testler |
+
+## Dil
+
+- Diller: `en, tr, ar, de, bn, fa, fr, id, ur, ms, ru`. Sağdan sola: `ar, fa, ur`.
+- Sayfa dili: geçerli `?l=<dil>`, yoksa `Accept-Language` içindeki en uygun dil, yoksa `en`.
+- Önizleme (OG) ve hazır paylaşım mesajı hatmi kuranın dilinde (`hatim.lang`).
+- Yer tutucular adlıdır: `{title}`, `{number}`. 11 dosyada anahtarlar ve yer tutucular aynı olmalı (test var).
+- Rakamlar her dilde 0-9 (iPhone uygulaması da öyle), tarihler miladi: `<dil>-u-ca-gregory-nu-latn`.
+
+## Bağlantılar
+
+- Hatim: `https://ezan.someplus.work/hatim/?k=<kod>`; kurulum aynı adresin kodsuz hâli.
+- Yönetici: `…/?k=<kod>#y=<anahtar>`. `#` sonrası sunucuya gitmez. Sayfa anahtarı `localStorage` içine alır ve adresten hemen siler; yoksa adres çubuğunu kopyalayan yönetici, anahtarı da gruba yollar.
+- Kod yolda değil parametrede: `site-analytics.js` parametreleri siler, yolu gönderir. `<title>` hatmin adını **taşımaz**, analitik sayfa başlığını da gönderir.
+
+## API
+
+`POST /api/ezan-hatim.php`, `Content-Type: application/json`, gövde `{"op": "…", …}` (en çok 8 KB).
+Her yanıt JSON, `Cache-Control: no-store`. Başarı `{"ok": true, …}`, hata `{"error": "<kod>", …}`.
+
+| op | İstek | Başarı | Özel hatalar |
+|---|---|---|---|
+| `create` | `title, endDate, name, lang, consent: true` | `code, adminKey` | 422 |
+| `state` | `code, adminKey?` | durum | |
+| `claim` | `code, juz: [int], name, consent: true, adminKey?` | durum + `claimed: [int], conflicts: [int]` | 409 `already_taken` (hiçbiri alınamadıysa; `conflicts` ve durumla) |
+| `read` | `code, juz: int, adminKey?` | durum | 409 `not_taken` (durumla) |
+| `unread` | `code, juz: int, adminKey?` | durum | |
+| `release` | `code, juz: int, adminKey?` | durum | 403 `not_allowed` |
+| `update` | `code, adminKey, endDate` | durum | 403 |
+| `delete` | `code, adminKey` | `ok` | 403 |
+
+"Durum":
+
+```json
+{
+  "ok": true,
+  "admin": false,
+  "hatim": {"code": "…", "title": "…", "starter": "…", "endDate": "2027-02-08", "deleteDate": "2027-03-10",
+            "lang": "tr", "completedAt": null, "ended": false},
+  "juz": [{"juz": 1, "status": "empty|taken|read", "name": null, "mine": false}]
+}
+```
+
+Genel hatalar: 400 `invalid_body` / `unknown_op`, 403 `bad_origin`, 404 `not_found` (yanlış kod ya da silinme günü gelmiş), 405 `method_not_allowed`, 415 `unsupported_type`, 422 `invalid_fields` + `field` (`title|name|endDate|consent|juz|lang`) + `reason` (`required|too_long|link|date|invalid`), 503 `unavailable`. 429 nginx'ten gelir, gövdesi JSON değildir.
+
+Kurallar:
+
+- `read` ve `unread` bağlantısı olan herkese açık; `release` yalnız alan cihaza ya da yöneticiye.
+- `claim` tek sorgu: `UPDATE … WHERE hatim_id = ? AND juz = ? AND name IS NULL`.
+- 30. okundu işareti `completed_at` yazar; herhangi bir `unread`/`release` siler.
+- `title` ≤ 60, `name` ≤ 30 karakter (kod noktası). Baş/son boşluk atılır, iç boşluklar teke iner, denetim ve yön değiştirme karakterleri silinir. Bağlantı içeren metin reddedilir ("A.Y." gibi baş harfler geçer).
+- `endDate` bugünden en çok 1 yıl sonrası (saat dilimi payı için UTC'ye göre dün de kabul).
+- Kod 10 karakter (`random_int`, karışan harfler yok). Yönetici anahtarı 32 hex; veritabanında yalnız SHA-256'sı.
+- Cihaz çerezi `ezan_hatim`: yalnız `claim` sırasında konur; `HttpOnly`, `SameSite=Lax`, `Path=/api/ezan-hatim.php`, 400 gün, yerel adres dışında `Secure`. Veritabanında `sha256(kod:çerez)` durur, hatimler birbirine bağlanamaz.
+- `Origin` başlığı varsa `https://ezan.someplus.work` olmalı.
+
+## Veritabanı
+
+SQLite, WAL, `secure_delete`, her bağlantıda `foreign_keys = ON`. Yol: `EZAN_HATIM_DB` (ortam değişkeni ya da `api/config.php`), varsayılan `/var/lib/ezan-hatim/hatim.sqlite`. Klasör yoksa API 503 döner, web kökünde dosya açmaz.
+
+`hatim`: `id, code, admin_hash, title, starter_name, end_date, lang, created_at, completed_at`
+`juz`: `hatim_id, juz, name, owner_hash, taken_at, read_at`
+
+Bitiş tarihinden 30 gün sonra `cleanup` siler; aynı komut süresi dolan kayıtları yedeklerden de siler. Yedekler 7 gün tutulur.
+
+## Yayın
+
+27 Aralık 2026'da canlıya alındı. Sunucu: `/var/www/someplus.work` (web kökü `out/`), PHP 8.4-FPM (`www-data`), veri `/var/lib/ezan-hatim/`. Yüklemeden önceki nginx dosyası ve gizlilik sayfası: `/root/ezan-hatim-yedek-20261227/`.
+
+**Sunucuda `npm run build` çalıştırma:** `out/demo` ve `out/games` yalnız canlıda duruyor, derleme `out/` klasörünü baştan yazar.
+
+Hatim dosyalarını güncellemek (hepsi `public/` altında olduğu için derleme gerekmez):
+
+```bash
+cd /var/www/someplus.work && git pull --ff-only
+cp -r public/ezan/hatim public/ezan/i18n public/ezan/fonts out/ezan/
+cp public/api/ezan-hatim-lib.php public/api/ezan-hatim.php out/api/
+```
+
+Kurulum bir kez yapıldı; yeni sunucuda sırası:
+
+1. Yukarıdaki dosyalar.
+2. Veri klasörü (web kökünün dışında):
+   ```bash
+   install -d -o www-data -g www-data -m 0750 /var/lib/ezan-hatim
+   sudo -u www-data EZAN_HATIM_DB=/var/lib/ezan-hatim/hatim.sqlite php /var/www/someplus.work/server/ezan-hatim/manage.php init
+   ```
+3. nginx: `server/ezan-site/` içindeki üç dosya (`docs/ezan-sayfalar.md`, Yayın). `someplus.work` üzerindeki API ve hatim adresi kapalıdır: sayfa yönlenir, API 404 verir.
+4. Günlük görev: `server/ezan-hatim/cron` → `/etc/cron.d/ezan-hatim` (sahibi root, 0644). Sonucu: `journalctl -t ezan-hatim`.
+5. Cloudflare `no-store`'a uyuyor: `cf-cache-status` `BYPASS` olmalı, `HIT` olmamalı. 404 yanıtları birkaç dakika önbellekte kalır.
+
+Kapatmak: `sites-available/ezan.someplus.work` içindeki `/hatim/` ve `/api/ezan-hatim.php` bölümlerini kaldırıp nginx'i yeniden yükle. Veri `/var/lib/ezan-hatim/` içinde kalır.
+
+## Yönetim
+
+```bash
+php manage.php stats            # isimsiz sayılar
+php manage.php show <kod>       # bir hatme bak (bildirim gelirse)
+php manage.php delete <kod> --yes
+php manage.php restore <dosya> --yes
+```

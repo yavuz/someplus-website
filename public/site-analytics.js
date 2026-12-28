@@ -1,5 +1,6 @@
 (() => {
   const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  const origins = ['https://someplus.work', 'https://ezan.someplus.work'];
   const excludedPath = /^\/(?:api|demo|ezan\/(?:audio|review))(?:\/|$)/;
 
   window.someplusBeforeTrack = (type, payload) => {
@@ -7,7 +8,7 @@
 
     try {
       const page = new URL(payload.url);
-      if (page.origin !== 'https://someplus.work' || excludedPath.test(page.pathname)) return null;
+      if (!origins.includes(page.origin) || excludedPath.test(page.pathname)) return null;
 
       const campaign = new URLSearchParams();
       for (const key of campaignKeys) {

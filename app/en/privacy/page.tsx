@@ -4,6 +4,10 @@ import { InfoPage } from "@/components/info-page";
 export const metadata: Metadata = {
   title: "Privacy",
   description: "The privacy approach behind someplus.work products.",
+  alternates: {
+    canonical: "/en/privacy",
+    languages: { tr: "/privacy", en: "/en/privacy" },
+  },
 };
 
 export default function EnglishPrivacyPage() {

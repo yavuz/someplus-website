@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { type Locale } from "@/lib/products";
+import { appStoreLink } from "@/lib/store-links";
+import { breadcrumbs, faqPage, mobileApplication, organization } from "@/lib/structured-data";
+import { DownloadBar } from "./app-page/download-bar";
+import { JsonLd } from "./json-ld";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
-const appStoreUrl = "https://apps.apple.com/cy/app/ezan-namaz-saatleri/id713708943";
-const playStoreUrl = "https://play.google.com/store/apps/details?id=co.yapps.ezan";
+const appStoreUrl = appStoreLink("713708943", "ezan");
+const playStoreUrl = `https://play.google.com/store/apps/details?id=co.yapps.ezan&referrer=${encodeURIComponent("utm_source=someplus.work&utm_medium=web&utm_campaign=ezan")}`;
 
 type IconName = "clock" | "compass" | "book" | "beads" | "moon" | "widget";
 
@@ -131,6 +135,33 @@ const copy = {
       "Temalar ve uygulama ikonları",
       "Ek widget’lar",
       "iCloud eşitleme (iPhone)",
+    ],
+    faqTitle: "Sık sorulan sorular",
+    faq: [
+      [
+        "Ezan uygulaması ücretsiz mi?",
+        "Evet. Namaz vakitleri, ezan bildirimleri, imsakiye, kıble pusulası, Kur’an-ı Kerim, dualar, zikirmatik ve widget’lar ücretsizdir. Ezan Pro reklamsız kullanım, ezan sesi seçenekleri, istatistikler ve temalar ekler; 7 gün ücretsiz denenir.",
+      ],
+      [
+        "Namaz vakitleri Diyanet’e göre mi hesaplanıyor?",
+        "Diyanet dahil 13 hesaplama yöntemi var. İmsak, güneş, öğle, ikindi, akşam ve yatsı bulunduğun yere göre telefonunda hesaplanır.",
+      ],
+      [
+        "Telefonla kıble yönü nasıl bulunur?",
+        "Kıble ekranını aç, telefonu yere paralel tut ve ok Kâbe’yi gösterene kadar dön; hizalandığında uygulama seni uyarır. Doğruluk göstergesi düşükse telefonu havada sekiz çizer gibi hareket ettir ve metal eşyalardan uzaklaş.",
+      ],
+      [
+        "Ramazan imsakiyesi ve iftar sayacı var mı?",
+        "Evet. Aylık imsakiyeyi görüntüleyip paylaşabilir, sahur ve iftara geri sayımı izleyebilir, tuttuğun oruçları işaretleyebilirsin.",
+      ],
+      [
+        "Konumumu paylaşmak zorunda mıyım?",
+        "Hayır, şehrini elle seçebilirsin. İzin verirsen konum yalnızca uygulamayı kullanırken alınır ve sunucularımıza gönderilmez.",
+      ],
+      [
+        "App Store’da neden MyEzan yazıyor?",
+        "Aynı uygulama. App Store’da MyEzan, Google Play’de Ezan Vakti adıyla listelenir; yükleyince telefonunda Ezan olarak görünür.",
+      ],
     ],
     closingTitle: "Hiçbir vakti kaçırma.",
     closingBody: "Ezan’ı ücretsiz indir; vakitler, kıble ve Kur’an her an yanında olsun.",
@@ -259,6 +290,33 @@ const copy = {
       "Extra widgets",
       "iCloud sync (iPhone)",
     ],
+    faqTitle: "Frequently asked questions",
+    faq: [
+      [
+        "Is Ezan free?",
+        "Yes. Prayer times, adhan notifications, the monthly prayer calendar, the Qibla compass, the Holy Quran, duas, the dhikr counter and widgets are free. Ezan Pro adds an ad-free experience, adhan sound choices, statistics and themes, with a 7-day free trial.",
+      ],
+      [
+        "Which prayer time calculation methods does it support?",
+        "Thirteen, including Diyanet, Muslim World League, ISNA, Umm al-Qura and Egypt. Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha are calculated on your phone for your location.",
+      ],
+      [
+        "How do I find the Qibla with my phone?",
+        "Open the Qibla screen, hold your phone flat and turn until the arrow points to the Kaaba; the app tells you when you’re aligned. If accuracy is low, move the phone in a figure eight and step away from metal objects.",
+      ],
+      [
+        "Does it have a Ramadan timetable and iftar countdown?",
+        "Yes. View and share the monthly prayer calendar, follow the countdown to suhoor and iftar, and keep track of the days you fast.",
+      ],
+      [
+        "Do I have to share my location?",
+        "No, you can pick your city by hand. If you allow location, it is used only while the app is open and is never sent to our servers.",
+      ],
+      [
+        "Why is it called MyEzan on the App Store?",
+        "It’s the same app. The App Store lists it as MyEzan; once installed, it appears on your phone as Ezan.",
+      ],
+    ],
     closingTitle: "Never miss a prayer.",
     closingBody: "Download Ezan for free and keep prayer times, the Qibla and the Quran with you wherever you go.",
     supportNote: "Questions or suggestions?",
@@ -354,7 +412,7 @@ function StoreButtons({ locale }: { locale: Locale }) {
   const text = copy[locale];
 
   return (
-    <div className="ezan-stores">
+    <div className="ezan-stores" data-store-badges>
       <a className="ezan-store" href={appStoreUrl} target="_blank" rel="noopener noreferrer" data-umami-event="ezan_app_store_click">
         <AppleMark />
         <span>
@@ -393,10 +451,35 @@ function StarPattern({ className }: { className: string }) {
 export function EzanPage({ locale }: { locale: Locale }) {
   const text = copy[locale];
   const shots = locale === "tr" ? "/images/ezan" : "/images/ezan/en";
+  const url = `https://someplus.work${locale === "tr" ? "" : "/en"}/ezan/`;
 
   return (
     <>
       <SiteHeader locale={locale} languageHref={locale === "tr" ? "/en/ezan" : "/ezan"} />
+      <JsonLd
+        items={[
+          organization,
+          breadcrumbs([
+            [text.home, locale === "tr" ? "https://someplus.work/" : "https://someplus.work/en/"],
+            [locale === "tr" ? "Uygulamalar" : "Apps", locale === "tr" ? "https://someplus.work/uygulamalar/" : "https://someplus.work/en/apps/"],
+            ["Ezan", url],
+          ]),
+          mobileApplication({
+            url,
+            name: "Ezan",
+            description: text.intro,
+            category: "LifestyleApplication",
+            os: "iOS 16.6+, watchOS, Android",
+            icon: "/images/ezan/icon.png",
+            screenshots: text.gallery.map(([name]) => `${shots}/${name}.webp`),
+            languages: ["tr", "en", "ar", "bn", "de", "fa", "fr", "id", "ms", "ru", "ur"],
+            features: text.features.map((feature) => feature.title),
+            appStoreId: "713708943",
+            playId: "co.yapps.ezan",
+          }),
+          faqPage(url, text.faq),
+        ]}
+      />
       <main className="ezan-page">
         <section className="ezan-hero">
           <StarPattern className="ezan-pattern ezan-pattern-a" />
@@ -606,6 +689,20 @@ export function EzanPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        <section className="section ezan-faq" id="support">
+          <div className="shell">
+            <h2>{text.faqTitle}</h2>
+            <div>
+              {text.faq.map(([question, answer]) => (
+                <details key={question}>
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section ezan-closing">
           <div className="shell ezan-closing-card">
             <StarPattern className="ezan-pattern ezan-pattern-c" />
@@ -621,6 +718,11 @@ export function EzanPage({ locale }: { locale: Locale }) {
         </section>
       </main>
       <SiteFooter locale={locale} />
+      <DownloadBar
+        stores={{ slug: "ezan", name: "Ezan", apple: appStoreUrl, google: `${playStoreUrl}&hl=${locale}` }}
+        icon="/images/ezan/icon.png"
+        locale={locale}
+      />
     </>
   );
 }

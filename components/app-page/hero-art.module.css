@@ -1,0 +1,47 @@
+.art {
+  position: absolute;
+  z-index: 0;
+  inset: 50% auto auto 50%;
+  width: min(118%, 680px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.radar {
+  width: min(150%, 860px);
+}
+
+.sweep {
+  transform-origin: 320px 320px;
+  animation: sweep 7s linear infinite;
+}
+
+.blip {
+  animation: blip 3.2s ease-out infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blip {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  15% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep,
+  .blip {
+    animation: none;
+  }
+}

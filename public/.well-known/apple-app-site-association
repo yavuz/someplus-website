@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["SRSY5FZTDS.co.yapps.ezan"],
+        "components": [
+          { "/": "/ekle/*" },
+          { "/": "/??/ekle/*" },
+          { "/": "/cuma/*" },
+          { "/": "/??/cuma/*" },
+          { "/": "/kandil/*" },
+          { "/": "/??/kandil/*" },
+          { "/": "/ramazan/*" },
+          { "/": "/??/ramazan/*" },
+          { "/": "/bayram/*" },
+          { "/": "/??/bayram/*" }
+        ]
+      }
+    ]
+  }
+}

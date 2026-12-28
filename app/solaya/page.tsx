@@ -1,33 +1,40 @@
 import type { Metadata } from "next";
 import { SolayaPage } from "@/components/solaya-page";
 
-const title = "Solaya – Dışarı çıkmak için en iyi an";
+const title = "Solaya: Yürüyüş ve Koşu için En İyi Saat";
 const description =
   "Rakam yok, tablo yok. Solaya havayı okur ve tek bir ışığa çevirir: altınsa çık. Koşu, yürüyüş, çocuklar, köpek, bisiklet ve çamaşır için günün en iyi saati.";
 
+const image = { url: "/images/app-pages/og/solaya-tr.png", width: 1200, height: 630, alt: title };
+
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: {
-    canonical: "/solaya",
+    canonical: "https://someplus.work/solaya/",
     languages: {
-      tr: "/solaya",
-      en: "/en/solaya",
+      tr: "https://someplus.work/solaya/",
+      en: "https://someplus.work/en/solaya/",
+      "x-default": "https://someplus.work/en/solaya/",
     },
   },
   openGraph: {
+    type: "website",
+    siteName: "someplus.work",
+    locale: "tr_TR",
+    url: "https://someplus.work/solaya/",
     title,
     description,
-    images: [{ url: "/images/solaya/icon.png", width: 512, height: 512, alt: "Solaya" }],
+    images: [image],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description,
-    images: ["/images/solaya/icon.png"],
+    images: [image.url],
   },
   other: {
-    "apple-itunes-app": "app-id=6834972254",
+    "apple-itunes-app": "app-id=6834972254, affiliate-data=pt=107666803&ct=web-solaya-tr",
   },
 };
 

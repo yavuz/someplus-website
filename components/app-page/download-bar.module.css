@@ -1,0 +1,99 @@
+.bar {
+  position: fixed;
+  z-index: 60;
+  inset: auto 10px calc(10px + env(safe-area-inset-bottom)) 10px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid rgba(10, 16, 32, 0.08);
+  border-radius: 20px;
+  background: #fff;
+  color: #0b0b0d;
+  box-shadow: 0 12px 40px rgba(10, 16, 32, 0.22);
+  transition:
+    transform 320ms var(--ease),
+    opacity 200ms ease;
+}
+
+.bar[data-hidden] {
+  transform: translateY(calc(100% + 30px));
+  opacity: 0;
+}
+
+.bar img {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+}
+
+.name {
+  display: grid;
+  min-width: 0;
+  margin-right: auto;
+  line-height: 1.2;
+}
+
+.name strong {
+  overflow: hidden;
+  font-size: 0.97rem;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name small {
+  color: #62656e;
+  font-size: 0.8rem;
+}
+
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 15px;
+  border-radius: 13px;
+  background: #0b0b0d;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bar a:focus-visible {
+  outline: 3px solid var(--app-focus, #1b5aeb);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .bar {
+    display: flex;
+  }
+}
+
+/* İki mağaza birden göründüğünde dar ekranda ad sığmaz. */
+@media (max-width: 420px) {
+  .bar:has(a + a) .name {
+    display: none;
+  }
+
+  .bar:has(a + a) a {
+    flex: 1;
+    padding: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}
+
+@media print {
+  .bar {
+    display: none;
+  }
+}
