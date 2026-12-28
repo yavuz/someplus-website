@@ -1,6 +1,6 @@
 /**
  * Uygulama sayfalarının 1200×630 paylaşım görselleri. Başlık, ikon, ekran ve renkler derlenmiş sayfadan okunur:
- *   npm run build && npm run og
+ *   npm run build && npm run og            (tek görsel: npm run og -- radar-tr)
  * Google Chrome gerekir; sonuç public/images/app-pages/og/ altına yazılır, sonra yeniden derlenir.
  */
 import { execFileSync } from 'node:child_process';
@@ -44,6 +44,8 @@ const cards = [
   ...['radar', 'teznot', 'emeka', 'okshot', 'framesake'].flatMap((slug) => [slug, `en/${slug}`]),
   'potlo', 'gundem', 'en/australian-papers', 'fr/papers', 'ru/papers',
 ].map(fromPage).concat(
+  // Potlo'nun İngilizce sitesi (potlo.someplus.work) aynı görseli kullanır; kopyası potlo/server/public/assets/og.png.
+  { file: 'potlo-en.png', name: 'Potlo', title: 'Split costs, no limits.', icon: '/images/app-pages/icons/potlo.png', shots: ['balances', 'settle'].map((name) => `/images/app-pages/potlo/${name}.webp`), background: '#17795a', ink: '#fff' },
   hub('apps-tr.png', 'Telefonunuzda işe yarayan uygulamalar.'),
   hub('apps-en.png', 'Apps that earn their place on your phone.'),
   ezan('ezan-tr.png', 'Namaz vakitleri, kıble ve Kur’an.', '/images/ezan'),
@@ -72,7 +74,7 @@ ${card.icons ? `<div class="icons">${card.icons.map((name) => `<img src="${asset
 mkdirSync(target, { recursive: true });
 const work = mkdtempSync(join(tmpdir(), 'og-'));
 try {
-  for (const card of cards) {
+  for (const card of cards.filter(({ file }) => file.startsWith(process.argv[2] ?? ''))) {
     const source = join(work, 'card.html');
     const shot = join(work, 'card.png');
     writeFileSync(source, page(card));
