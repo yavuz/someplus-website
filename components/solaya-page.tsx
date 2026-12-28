@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { type Locale } from "@/lib/products";
+import { breadcrumbs, faqPage, mobileApplication, organization } from "@/lib/structured-data";
+import { DownloadBar } from "./app-page/download-bar";
+import { JsonLd } from "./json-ld";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { SolayaOrb } from "./solaya-orb";
-import { SolayaStoreLinks } from "./solaya-store-links";
+import { SolayaStoreLinks, solayaStores } from "./solaya-store-links";
 
 // Uygulamanın kürelerinin renkleri (app/lib/theme/palette.dart ile aynı).
 const colors = {
@@ -219,10 +222,35 @@ const copy = {
 export function SolayaPage({ locale }: { locale: Locale }) {
   const text = copy[locale];
   const shots = locale === "tr" ? "/images/solaya" : "/images/solaya/en";
+  const url = `https://someplus.work${locale === "tr" ? "" : "/en"}/solaya/`;
 
   return (
     <>
       <SiteHeader locale={locale} languageHref={locale === "tr" ? "/en/solaya" : "/solaya"} />
+      <JsonLd
+        items={[
+          organization,
+          breadcrumbs([
+            [text.home, locale === "tr" ? "https://someplus.work/" : "https://someplus.work/en/"],
+            [locale === "tr" ? "Uygulamalar" : "Apps", locale === "tr" ? "https://someplus.work/uygulamalar/" : "https://someplus.work/en/apps/"],
+            ["Solaya", url],
+          ]),
+          mobileApplication({
+            url,
+            name: "Solaya",
+            description: text.intro,
+            category: "WeatherApplication",
+            os: "iOS 15.0+, Android",
+            icon: "/images/solaya/icon.png",
+            screenshots: text.gallery.map(([name]) => `${shots}/${name}.webp`),
+            languages: ["tr", "en", "de", "es", "ja", "pt"],
+            features: text.features.map((feature) => feature.title),
+            appStoreId: "6834972254",
+            playId: "app.solaya",
+          }),
+          faqPage(url, text.faq),
+        ]}
+      />
       <main className="solaya-page" lang={locale}>
         <section className="solaya-hero">
           <div className="solaya-sky" aria-hidden="true" />
@@ -339,6 +367,7 @@ export function SolayaPage({ locale }: { locale: Locale }) {
         </section>
       </main>
       <SiteFooter locale={locale} />
+      <DownloadBar stores={{ slug: "solaya", name: "Solaya", ...solayaStores(locale) }} icon="/images/solaya/icon.png" locale={locale} />
     </>
   );
 }

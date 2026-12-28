@@ -1,0 +1,38 @@
+# someplus.work
+
+> someplus.work is an independent software studio in Türkiye. It designs, builds and supports its own iPhone and Android apps, and develops business software, websites and mobile apps for clients. Developer name in the stores: Yavuz Yıldırım. Contact: info@someplus.work
+
+All apps below are free to download. Paid features, where they exist, are named on each page.
+
+## Apps
+
+- [All apps](https://someplus.work/en/apps/): every app with store links ([Türkçe](https://someplus.work/uygulamalar/))
+- [Radar WiFi](https://someplus.work/en/radar/): shows which devices are connected to your Wi-Fi and flags new ones; iPhone and Android ([Türkçe](https://someplus.work/radar/))
+- [TezNot](https://someplus.work/en/teznot/): job planner and customer credit ledger for tradespeople and small businesses; Android ([Türkçe](https://someplus.work/teznot/))
+- [Emeka](https://someplus.work/en/emeka/): shift log and pay estimator with overtime, night and holiday pay; iPhone and Android ([Türkçe](https://someplus.work/emeka/))
+- [Okshot](https://someplus.work/en/okshot/): passport and visa photos at home, checked against official size rules; iPhone and Android ([Türkçe](https://someplus.work/okshot/))
+- [Framesake](https://someplus.work/en/framesake/): progress photos in the same frame every time, with before/after comparison and video; iPhone and Android ([Türkçe](https://someplus.work/framesake/))
+- [Potlo](https://potlo.someplus.work/): split group expenses without limits, ads or sign-up; iPhone and Android ([Türkçe](https://someplus.work/potlo/))
+- [Ezan](https://someplus.work/en/ezan/): prayer times, Qibla compass, Quran and Ramadan timetable; iPhone, Apple Watch and Android; listed as MyEzan on the App Store ([Türkçe](https://someplus.work/ezan/))
+- [Solaya](https://someplus.work/en/solaya/): the best time of day to walk, run or go outside, shown as one light; iPhone and Android ([Türkçe](https://someplus.work/solaya/))
+- [FishNora](https://fishnora.someplus.work/): when, where and what to fish today, from weather, tide and moon; iPhone and Android
+- [PlantPace](https://plantpace.someplus.work/): when to water, feed or repot each plant, and why; iPhone and Android
+- [Gündem](https://someplus.work/gundem/): Turkish headlines with currency and gold prices in one feed; iPhone, iPad and Android (Turkish)
+- [Australian Papers](https://someplus.work/en/australian-papers/): Australian news sites in one feed; iPhone and iPad
+- [Papers : Actualités France](https://someplus.work/fr/papers/): French news sites in one feed; iPhone and iPad (French)
+- [Papers: Российские новости](https://someplus.work/ru/papers/): Russian-language news sites in one feed; iPhone and iPad (Russian)
+
+## Useful answers on these pages
+
+- [Passport and visa photo sizes by country, with official sources](https://someplus.work/en/okshot/#tool)
+- [How to identify an unknown device on your Wi-Fi](https://someplus.work/en/radar/#tool)
+- [Overtime pay calculator](https://someplus.work/en/emeka/#tool)
+- [Türkiye’de fazla mesai ücreti hesaplama](https://someplus.work/emeka/#tool)
+- [Ortak masraf bölüştürme aracı](https://someplus.work/potlo/#tool)
+- [Borç hatırlatma mesajı hazırlama](https://someplus.work/teznot/#tool)
+
+## Company
+
+- [Services](https://someplus.work/en/): enterprise software, corporate websites, e-commerce, mobile apps, AI and automation
+- [Support](https://someplus.work/en/support/)
+- [Privacy](https://someplus.work/en/privacy/)

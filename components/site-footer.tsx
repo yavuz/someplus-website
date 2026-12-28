@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { company, phoneHref, whatsappHref } from "@/lib/company";
+import { mobileApps } from "@/lib/apps";
 import { type Locale } from "@/lib/products";
 import { serviceHref, services } from "@/lib/services";
 
@@ -28,6 +29,15 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             ))}
           </div>
           <div>
+            <h2>{isTr ? "Uygulamalar" : "Apps"}</h2>
+            {mobileApps.map((app) => (
+              <Link href={app.page[locale]} key={app.slug}>
+                {app.name}
+              </Link>
+            ))}
+            <Link href={isTr ? "/uygulamalar" : "/en/apps"}>{isTr ? "Tüm uygulamalar" : "All apps"}</Link>
+          </div>
+          <div>
             <h2>{isTr ? "Kurumsal" : "Company"}</h2>
             <Link href={`${home}#${isTr ? "projeler" : "work"}`}>
               {isTr ? "Projelerimiz" : "Our work"}
@@ -37,12 +47,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             </Link>
             <Link href={isTr ? "/sofraplan" : "/en/sofraplan"}>
               {isTr ? "SofraPlan Catering Yönetimi" : "SofraPlan Catering Management"}
-            </Link>
-            <Link href={isTr ? "/ezan" : "/en/ezan"}>
-              {isTr ? "Ezan – Namaz Saatleri" : "Ezan – Prayer Times"}
-            </Link>
-            <Link href={isTr ? "/solaya" : "/en/solaya"}>
-              {isTr ? "Solaya – Dışarı Çıkma Saati" : "Solaya – Best Time Outside"}
             </Link>
             <Link href={`${home}#${isTr ? "surec" : "process"}`}>
               {isTr ? "Çalışma süreci" : "How we work"}

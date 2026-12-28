@@ -10,6 +10,7 @@ const copy = {
     description:
       "iOS ve Android için kendi geliştirip yayınladığımız uygulamalar. Her biri gerçek kullanıcılarla büyüyor, düzenli güncelleniyor ve aynı ekip tarafından destekleniyor.",
     details: "Detaylar",
+    all: "Uygulamaları inceleyin",
     allApple: "Tüm App Store uygulamaları",
     allGoogle: "Tüm Google Play uygulamaları",
   },
@@ -20,6 +21,7 @@ const copy = {
     description:
       "Apps we built and publish ourselves for iOS and Android. Each one grows with real users, gets regular updates, and is supported by the same team.",
     details: "Details",
+    all: "Explore the apps",
     allApple: "All App Store apps",
     allGoogle: "All Google Play apps",
   },
@@ -60,16 +62,18 @@ export function MobileApps({ locale }: { locale: Locale }) {
                     Google Play <span aria-hidden="true">↗</span>
                   </a>
                 )}
-                {app.page && (
-                  <Link href={app.page[locale]}>
-                    {text.details} <span aria-hidden="true">→</span>
-                  </Link>
-                )}
+                <Link href={app.page[locale]}>
+                  {text.details} <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </article>
           ))}
         </div>
         <div className="app-store-row">
+          <Link className="button button-primary" href={locale === "tr" ? "/uygulamalar" : "/en/apps"}>
+            {text.all}
+            <span aria-hidden="true">→</span>
+          </Link>
           <a className="button button-secondary" href={appStoreDeveloperUrl} target="_blank" rel="noopener noreferrer">
             {text.allApple}
             <span aria-hidden="true">↗</span>

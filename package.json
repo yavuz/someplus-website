@@ -7,8 +7,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/html-lang.mjs",
     "serve": "php -S localhost:8080 -t out",
+    "og": "node scripts/og-images.mjs",
     "ezan:pages": "node scripts/ezan-pages.mjs"
   },
   "dependencies": {

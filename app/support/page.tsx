@@ -4,6 +4,10 @@ import { InfoPage } from "@/components/info-page";
 export const metadata: Metadata = {
   title: "Destek",
   description: "someplus.work ürünleri için destek merkezi.",
+  alternates: {
+    canonical: "/support",
+    languages: { tr: "/support", en: "/en/support" },
+  },
 };
 
 export default function SupportPage() {
