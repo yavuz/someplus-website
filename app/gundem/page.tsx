@@ -7,6 +7,9 @@ import { company } from "@/lib/company";
 export const metadata: Metadata = {
   title: "Gündem",
   description: "Gündem haber uygulaması: iletişim bilgileri, gizlilik politikası ve yayıncı bilgisi.",
+  alternates: {
+    canonical: "/gundem",
+  },
 };
 
 export default function GundemPage() {
