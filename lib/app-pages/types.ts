@@ -9,7 +9,7 @@ export type ToolName =
   | "split"
   | "news-sources";
 
-export type HeroArtName = "radar" | "ledger" | "shifts" | "measure" | "frames" | "coins" | "columns";
+export type HeroArtName = "radar" | "ledger" | "shifts" | "measure" | "frames" | "coins" | "columns" | "paint" | "line";
 
 export type Theme = {
   bg: string;
@@ -31,7 +31,7 @@ export type Theme = {
   heroMuted: string;
 };
 
-export type Shot = { src: string; alt: string };
+export type Shot = { src: string; alt: string; width?: number; height?: number };
 
 export type AppPageContent = {
   /** <title>: aranan ifade önde, marka içinde. */

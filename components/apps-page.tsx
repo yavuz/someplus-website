@@ -34,6 +34,7 @@ const groups: { title: Record<Locale, string>; apps: MobileApp[] }[] = [
   { title: { tr: "Para ve iş", en: "Money and work" }, apps: ["teznot", "emeka", "potlo"].map(app) },
   { title: { tr: "Her gün", en: "Every day" }, apps: ["ezan", "radar", "plantpace"].map(app) },
   { title: { tr: "Dışarıda", en: "Outdoors" }, apps: ["solaya", "fishnora"].map(app) },
+  { title: { tr: "Oyunlar", en: "Games" }, apps: ["blupo", "loopika"].map(app) },
   { title: { tr: "Fotoğraf", en: "Photos" }, apps: ["okshot", "framesake"].map(app) },
   {
     title: { tr: "Haber", en: "News" },

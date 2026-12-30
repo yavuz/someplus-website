@@ -74,8 +74,8 @@ function Phone({ shot, className, priority }: { shot: Shot; className?: string; 
       <img
         src={shot.src}
         alt={shot.alt}
-        width="640"
-        height="1390"
+        width={shot.width ?? 640}
+        height={shot.height ?? 1390}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
         decoding="async"
@@ -110,7 +110,7 @@ export function AppPageView({ slug, locale }: { slug: string; locale: PageLocale
   const others = mobileApps.filter((app) => app.slug !== slug);
 
   return (
-    <div className={styles.page} style={theme} id="top" lang={locale}>
+    <div className={styles.page} style={theme} id="top" lang={locale} data-game={page.category === "GameApplication" || undefined}>
       <JsonLd
         items={[
           organization,

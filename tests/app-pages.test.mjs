@@ -10,7 +10,7 @@ const ORIGIN = 'https://someplus.work';
 const BUILT = existsSync(new URL('out/radar/index.html', root));
 
 const pages = [
-  ...['radar', 'teznot', 'emeka', 'okshot', 'framesake', 'ezan', 'solaya'].flatMap(slug => [[`/${slug}/`, 'tr'], [`/en/${slug}/`, 'en']]),
+  ...['radar', 'teznot', 'emeka', 'okshot', 'framesake', 'ezan', 'solaya', 'blupo', 'loopika'].flatMap(slug => [[`/${slug}/`, 'tr'], [`/en/${slug}/`, 'en']]),
   ['/potlo/', 'tr'], ['/gundem/', 'tr'], ['/en/australian-papers/', 'en'], ['/fr/papers/', 'fr'], ['/ru/papers/', 'ru'],
   ['/uygulamalar/', 'tr'], ['/en/apps/', 'en'],
 ];
@@ -80,4 +80,19 @@ test('masraf bölüşme: ödemeler borçları kapatır, kuruş kaybolmaz', async
     assert.ok(Math.max(...balance) - Math.min(...balance) <= 1);
   }
   assert.deepEqual(['1.250,50', '1250,50', '1250.5', '1.250', '', 'abc', '-5'].map(toCents), [125050, 125050, 125050, 125000, 0, 0, 500]);
+});
+
+test("Games: Google Play is live, iOS is not linked before approval", { skip: !BUILT }, () => {
+  for (const [slug, id] of [["blupo", "work.someplus.blupo"], ["loopika", "app.loopika"]]) {
+    for (const path of [`/${slug}/`, `/en/${slug}/`]) {
+      const html = read(`out${path}index.html`);
+      assert.ok(html.includes(`id=${id}`));
+      assert.ok(!html.includes(`data-umami-event="${slug}_app_store_click"`));
+      assert.match(html, /iOS yakında|iOS coming soon/);
+    }
+    for (const path of ["/", "/en/", "/uygulamalar/", "/en/apps/"]) {
+      const html = read(`out${path}index.html`);
+      assert.ok(html.includes(`id=${id}`));
+    }
+  }
 });

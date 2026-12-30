@@ -5,10 +5,10 @@ import type { Locale } from "@/lib/products";
 const copy = {
   tr: {
     id: "uygulamalar",
-    eyebrow: "Mobil uygulamalarımız",
+    eyebrow: "Mobil uygulamalarımız ve oyunlarımız",
     title: "App Store ve Google Play’de yayında.",
     description:
-      "iOS ve Android için kendi geliştirip yayınladığımız uygulamalar. Her biri gerçek kullanıcılarla büyüyor, düzenli güncelleniyor ve aynı ekip tarafından destekleniyor.",
+      "iOS ve Android için kendi geliştirip yayınladığımız uygulamalar ve oyunlar. Her biri gerçek kullanıcılarla büyüyor, düzenli güncelleniyor ve aynı ekip tarafından destekleniyor.",
     details: "Detaylar",
     all: "Uygulamaları inceleyin",
     allApple: "Tüm App Store uygulamaları",
@@ -16,10 +16,10 @@ const copy = {
   },
   en: {
     id: "apps",
-    eyebrow: "Our mobile apps",
+    eyebrow: "Our mobile apps and games",
     title: "Live on the App Store and Google Play.",
     description:
-      "Apps we built and publish ourselves for iOS and Android. Each one grows with real users, gets regular updates, and is supported by the same team.",
+      "Apps and games we built and publish ourselves for iOS and Android. Each one grows with real users, gets regular updates, and is supported by the same team.",
     details: "Details",
     all: "Explore the apps",
     allApple: "All App Store apps",

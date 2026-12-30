@@ -190,6 +190,14 @@
   border-radius: 38px;
 }
 
+/* The games use full-height store artwork, rather than bare phone captures. */
+.page[data-game] .phone {
+  padding: 0;
+  background: transparent;
+  border-radius: 26px;
+}
+.page[data-game] .phone img { border-radius: 26px; }
+
 .phoneFront,
 .phoneBack {
   position: absolute;

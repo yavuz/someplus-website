@@ -22,6 +22,9 @@ All apps below are free to download. Paid features, where they exist, are named 
 - [Papers : Actualités France](https://someplus.work/fr/papers/): French news sites in one feed; iPhone and iPad (French)
 - [Papers: Российские новости](https://someplus.work/ru/papers/): Russian-language news sites in one feed; iPhone and iPad (Russian)
 
+- [Blupo](https://someplus.work/en/blupo/): color-fill puzzle with 120 levels and a daily board; Android, iOS coming soon ([Türkçe](https://someplus.work/blupo/))
+- [Loopika](https://someplus.work/en/loopika/): one-line puzzle with 200 levels, color changes and bridges; Android, iOS coming soon ([Türkçe](https://someplus.work/loopika/))
+
 ## Useful answers on these pages
 
 - [Passport and visa photo sizes by country, with official sources](https://someplus.work/en/okshot/#tool)

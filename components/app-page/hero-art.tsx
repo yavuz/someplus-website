@@ -78,6 +78,21 @@ const drawings: Record<HeroArtName, React.ReactNode> = {
       <path d="M520 150V58a92 92 0 0 1 80 138Z" fill="#b84a16" />
     </>
   ),
+  paint: (
+    <>
+      {[0, 1, 2, 3, 4].flatMap((y) => [0, 1, 2, 3, 4].map((x) => (
+        <rect key={x + ':' + y} x={36 + x * 115} y={36 + y * 115} width="100" height="100" rx="23" fill={["#7ca5ff", "#f6b258", "#72caa0", "#c0a4ed"][(x + y * 2) % 4]} opacity=".55" />
+      )))}
+    </>
+  ),
+  line: (
+    <>
+      {[0,1,2,3,4,5].map(i => <g key={i} stroke="#6b83cc" opacity=".23"><path d={`M${70+i*100} 50V590`}/><path d={`M50 ${70+i*100}H590`}/></g>)}
+      <path d="M70 170H270V370H470V170H570" stroke="#576ed4" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M70 470H170V270H370V570H570" stroke="#51ba98" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="70" cy="170" r="35" fill="#576ed4"/><circle cx="570" cy="570" r="35" fill="#51ba98"/>
+    </>
+  ),
   columns: (
     <>
       <rect x="20" y="40" width="600" height="14" fill="#fff" />

@@ -35,13 +35,13 @@ function fromPage(path) {
   };
 }
 
-const appIcons = ['ezan', 'solaya', 'potlo', 'teznot', 'okshot', 'radar', 'gundem', 'emeka', 'fishnora', 'plantpace', 'framesake'];
+const appIcons = ['ezan', 'solaya', 'potlo', 'teznot', 'okshot', 'radar', 'gundem', 'emeka', 'fishnora', 'plantpace', 'framesake', 'blupo', 'loopika'];
 const hub = (file, title) => ({ file, name: 'someplus.work', title, icons: appIcons, background: '#1b5aeb', ink: '#fff' });
 const ezan = (file, title, shots) => ({ file, name: 'Ezan', title, icon: '/images/ezan/icon.png', shots: ['home', 'qibla'].map((name) => `${shots}/${name}.webp`), background: '#123f39', ink: '#f6f3ec' });
 const solaya = (file, title, shots) => ({ file, name: 'Solaya', title, icon: '/images/solaya/icon.png', shots: ['today', 'week'].map((name) => `${shots}/${name}.webp`), background: '#141627', ink: '#fff' });
 
 const cards = [
-  ...['radar', 'teznot', 'emeka', 'okshot', 'framesake'].flatMap((slug) => [slug, `en/${slug}`]),
+  ...['radar', 'teznot', 'emeka', 'okshot', 'framesake', 'blupo', 'loopika'].flatMap((slug) => [slug, `en/${slug}`]),
   'potlo', 'gundem', 'en/australian-papers', 'fr/papers', 'ru/papers',
 ].map(fromPage).concat(
   // Potlo'nun İngilizce sitesi (potlo.someplus.work) aynı görseli kullanır; kopyası potlo/server/public/assets/og.png.
@@ -65,8 +65,8 @@ h1{margin-top:34px;font-size:${card.title.length > 34 ? 68 : 82}px;line-height:1
 .phone{position:absolute;width:300px;padding:8px;border-radius:48px;background:#0b0b0d;box-shadow:0 0 0 1.5px rgba(255,255,255,.18),0 40px 80px -20px rgba(5,8,20,.5)}
 .phone img{display:block;width:100%;border-radius:40px}
 .front{left:700px;top:64px}.back{left:968px;top:150px;width:266px}
-.icons{position:absolute;left:690px;top:62px;display:grid;grid-template-columns:repeat(3,138px);gap:28px}
-.icons img{width:138px;height:138px;border-radius:32px}
+.icons{position:absolute;left:690px;top:62px;display:grid;grid-template-columns:repeat(4,100px);gap:20px}
+.icons img{width:100px;height:100px;border-radius:23px}
 </style>
 ${card.icons ? `<div class="icons">${card.icons.map((name) => `<img src="${asset(`images/apps/${name}.png`)}">`).join('')}</div>` : `<div class="phone back"><img src="${asset(card.shots[1])}"></div><div class="phone front"><img src="${asset(card.shots[0])}"></div>`}
 <div class="copy"><div class="name">${card.icon ? `<img src="${asset(card.icon)}">` : ''}${card.name}</div><h1>${card.title}</h1></div>`;

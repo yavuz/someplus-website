@@ -163,4 +163,24 @@ export const mobileApps: MobileApp[] = [
     googlePlay: play("app.someplus.framesake"),
     page: { tr: "/framesake/", en: "/en/framesake/" },
   },
+  {
+    slug: "blupo", name: "Blupo", icon: "/images/apps/blupo.png",
+    label: { tr: "Renk bulmacası", en: "Color fill puzzle" },
+    description: {
+      tr: "Boyayı damlat, akışını izle ve tahtayı renklendir. 120 bölüm ve her gün yeni bulmaca. iOS yakında.",
+      en: "Drop paint, watch it flow, and fill the board. 120 levels and a daily puzzle. iOS coming soon.",
+    },
+    googlePlay: play("work.someplus.blupo"),
+    page: { tr: "/blupo/", en: "/en/blupo/" },
+  },
+  {
+    slug: "loopika", name: "Loopika", icon: "/images/apps/loopika.png",
+    label: { tr: "Tek çizgi bulmacası", en: "One line puzzle" },
+    description: {
+      tr: "Sayıları birleştir, renk değiştiren tek çizgiyle tahtayı doldur. 200 bölüm. iOS yakında.",
+      en: "Connect the numbers and fill the grid with one color-changing line. 200 levels. iOS coming soon.",
+    },
+    googlePlay: play("app.loopika"),
+    page: { tr: "/loopika/", en: "/en/loopika/" },
+  },
 ];
