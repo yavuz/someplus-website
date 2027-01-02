@@ -23,7 +23,7 @@
 <main>
 
 <h1>Radar Gizlilik Politikası</h1>
-<p class="meta">Son güncelleme: 4 Aralık 2026 · <a href="#en">English version below</a></p>
+<p class="meta">Son güncelleme: 2 Ocak 2027 · <a href="#en">English version below</a></p>
 
 <p>Bu politika, iOS ve Android için yayınlanan <strong>Radar</strong> ağ tarayıcı uygulamasının ("Uygulama") hangi verileri nasıl işlediğini açıklar. Uygulama, Yavuz Yıldırım tarafından geliştirilmektedir.</p>
 
@@ -32,6 +32,7 @@
   <li>Uygulama hesap oluşturmanızı istemez; adınızı, e-posta adresinizi veya telefon numaranızı toplamaz.</li>
   <li>Ağ taramalarının sonuçları yalnızca kendi cihazınızda saklanır ve bize gönderilmez.</li>
   <li>Uygulama, nasıl kullanıldığını anlamak için Google Firebase Analytics ile kullanım verisi toplar. Bunu <em>Ayarlar › Kullanım Verilerini Paylaş</em> bölümünden kapatabilirsiniz.</li>
+  <li>Uygulama, çökmeleri ve satın alma hatalarını düzeltebilmek için Firebase Crashlytics ile hata raporu toplar. Bu raporlar da aynı ayara bağlıdır.</li>
   <li>Uygulama Google AdMob üzerinden reklam gösterir. Radar Pro satın alındığında reklamlar kapanır.</li>
   <li>Radar Pro satın alımları Adapty aracılığıyla doğrulanır.</li>
 </ul>
@@ -50,11 +51,23 @@
 <h2>Kullanım verileri (Firebase Analytics)</h2>
 <p>Uygulama, nasıl kullanıldığını anlamak ve geliştirmek için Google LLC'nin sunduğu Firebase Analytics hizmetini kullanır. Toplanan veriler şunlardır:</p>
 <ul>
-  <li>Hangi ekranların açıldığı, taramaların başlatılıp tamamlanması, tarama süresi ve bulunan cihaz sayısı (yalnızca sayılar), satın alma ekranının gösterilmesi gibi kullanım olayları,</li>
+  <li>Hangi ekranların açıldığı, taramaların başlatılıp tamamlanması, tarama süresi ve bulunan cihaz sayısı (yalnızca sayı olarak), bir taramayı paylaşmak için seçilen uygulamanın türü gibi kullanım olayları,</li>
+  <li>Satın alma ekranının nereden açıldığı, satın alma veya geri yüklemenin nasıl sonuçlandığı (başladı, tamamlandı, vazgeçildi, hata verdi) ve hata varsa sabit bir hata kodu,</li>
   <li>Firebase'in uygulama için oluşturduğu bir uygulama örneği kimliği (app instance ID) ve temel cihaz ve uygulama bilgileri.</li>
 </ul>
-<p>Ağ adları, IP veya MAC adresleri, cihaz adları ve port sonuçları Firebase'e gönderilmez. Reklamla ilgili onay sinyalleri her zaman "reddedildi" olarak ayarlıdır; bu yüzden Analytics verileri reklam kişiselleştirmesi için kullanılmaz ve Analytics reklam kimliği toplamaz. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de Analytics veri depolaması, Google'ın onay formunda verdiğiniz yanıta göre açılır veya kapanır.</p>
+<p>Ağ adları, IP veya MAC adresleri, cihaz adları ve port sonuçları Firebase'e gönderilmez. Analytics reklam kimliği toplamaz. Reklam kişiselleştirme sinyali her zaman "reddedildi" olarak ayarlıdır; bu yüzden Analytics verileri size kişiselleştirilmiş reklam göstermek için kullanılmaz.</p>
+<p>Google Ads'te yayınladığımız uygulama reklamlarının kaç yükleme ve satın alma getirdiğini görebilmek için Google'ın Analytics verilerini reklam ölçümünde kullanmasına izin veririz. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de hem Analytics veri depolaması hem de bu ölçüm, Google'ın onay formunda verdiğiniz yanıta göre açılır veya kapanır.</p>
 <p>Veri toplamayı istediğiniz zaman <em>Ayarlar › Kullanım Verilerini Paylaş</em> bölümünden kapatabilirsiniz. Kapattığınızda toplama durur ve analiz kimliği sıfırlanır. Ayrıntılar: <a href="https://firebase.google.com/support/privacy">Firebase gizlilik bilgileri</a>.</p>
+
+<h2>Hata raporları (Firebase Crashlytics)</h2>
+<p>Uygulama çöktüğünde ya da satın alma ekranı, bir satın alma veya geri yükleme hata verdiğinde bunu görüp düzeltebilmek için Google LLC'nin sunduğu Firebase Crashlytics hizmetini kullanır. Hata raporları uygulamanın 2.3.3'ten sonraki sürümlerinde bulunur. Raporda şunlar yer alır:</p>
+<ul>
+  <li>Hatanın kodda oluştuğu yer ve sabit bir hata kodu,</li>
+  <li>Cihaz modeli, işletim sistemi ve uygulama sürümü,</li>
+  <li>Hatadan önceki kullanım olayları (olay adları, sayılar ve sabit kodlar) ve Firebase'in oluşturduğu rastgele kurulum kimlikleri.</li>
+</ul>
+<p>Uygulamanın ne sıklıkta çökmeden çalıştığını hesaplamak için, hata olmasa da uygulama açıldığında kısa bir oturum kaydı gönderilir: zaman, cihaz modeli, sürümler ve aynı rastgele kimlikler.</p>
+<p>Ağ adları, IP veya MAC adresleri, cihaz adları ve port sonuçları rapora eklenmez. Raporlar ve oturum kayıtları kullanım verileriyle aynı ayara bağlıdır: <em>Ayarlar › Kullanım Verilerini Paylaş</em> kapalıysa veya onay formunda izin vermediyseniz gönderilmez.</p>
 
 <h2>Reklamlar (Google AdMob)</h2>
 <p>Uygulama, Google LLC'nin sunduğu Google AdMob hizmetiyle banner ve tam ekran reklam gösterir; Radar Pro kullanıcılarına reklam gösterilmez. AdMob, reklamları sunmak, ölçmek, sıklığını sınırlamak ve sahtekârlığı önlemek amacıyla şu verileri toplayıp işleyebilir:</p>
@@ -74,11 +87,12 @@
 <p>Uygulamadan bize e-posta gönderirseniz e-posta adresinizi ve yazdıklarınızı yalnızca size yanıt vermek için kullanırız.</p>
 
 <h2>Verilerin paylaşılması</h2>
-<p>Geliştirici olarak kişisel verilerinizi satmıyoruz. Yukarıda açıklanan kullanım, reklam ve satın alma verileri yalnızca belirtilen amaçlarla Google (Firebase, AdMob) ve Adapty tarafından işlenir ve bu şirketlerin politikalarına tabidir.</p>
+<p>Geliştirici olarak kişisel verilerinizi satmıyoruz. Yukarıda açıklanan kullanım, hata, reklam ve satın alma verileri yalnızca belirtilen amaçlarla Google (Firebase, AdMob, Google Ads) ve Adapty tarafından işlenir ve bu şirketlerin politikalarına tabidir.</p>
 
 <h2 id="silme">Verilerin saklanması ve silinmesi</h2>
 <p><strong>Cihazınızdaki veriler:</strong> Tarama geçmişi, cihazlara verdiğiniz adlar ve ikonlar siz silene kadar yalnızca cihazınızda kalır. Geçmiş bölümünden bir taramayı veya ağı silerek ya da uygulamayı kaldırarak bunları silebilirsiniz. Bu veriler bize hiç gönderilmediği için bizde silinecek bir kopyası yoktur.</p>
 <p><strong>Kullanım verileri (Firebase Analytics):</strong> Olay düzeyindeki veriler en fazla 14 ay saklanır, sonra kendiliğinden silinir. <em>Ayarlar › Kullanım Verilerini Paylaş</em> seçeneğini kapattığınızda toplama durur ve analiz kimliği sıfırlanır; önceki veriler artık cihazınızla ilişkilendirilemez.</p>
+<p><strong>Hata raporları (Firebase Crashlytics):</strong> 90 gün saklanır, sonra silinir.</p>
 <p><strong>Reklam verileri (AdMob):</strong> Google tarafından <a href="https://policies.google.com/technologies/retention">Google'ın saklama politikasına</a> göre saklanır. Android'de reklam kimliğinizi cihaz ayarlarından istediğiniz zaman sıfırlayabilir veya silebilirsiniz.</p>
 <p><strong>Satın alma kaydı (Adapty):</strong> Adapty profil kimliği ve satın alma geçmişi, Radar Pro'nun açık kalabilmesi için uygulama Adapty'yi kullandığı sürece saklanır. Profiliniz silinse de satın alımınız Apple veya Google hesabınızda kalır; Radar Pro'yu uygulamadaki <em>Satın Alımları Geri Yükle</em> ile yeniden açabilirsiniz.</p>
 <p><strong>Silme isteği:</strong> <a href="mailto:info@someplus.work?subject=Radar%20veri%20silme">info@someplus.work</a> adresine "Radar veri silme" konulu bir e-posta gönderin. Radar Pro satın aldıysanız Google Play veya App Store makbuzunuzdaki sipariş numarasını ekleyin; Adapty profilinizi ve ona bağlı Firebase kimliğinin verilerini bununla bulup sileriz. İsteğinizi 30 gün içinde yerine getirir ve size bilgi veririz. Uygulama sizi adınızla veya e-postanızla tanımlayan bir hesap tutmadığından, satın alma yapmadıysanız Firebase verilerini size bağlayamayız; bu durumda <em>Kullanım Verilerini Paylaş</em>'ı kapatmak verilerin sizinle bağını keser ve kalan veriler en geç 14 ay içinde silinir. E-posta adresinizi yalnızca isteğinizi yanıtlamak için kullanırız.</p>
@@ -96,7 +110,7 @@
 
 <section id="en" lang="en">
 <h1>Radar Privacy Policy</h1>
-<p class="meta">Last updated: December 4, 2026</p>
+<p class="meta">Last updated: January 2, 2027</p>
 
 <p>This policy explains how the <strong>Radar</strong> network scanner app for iOS and Android ("the App"), developed by Yavuz Yıldırım, handles data.</p>
 
@@ -105,6 +119,7 @@
   <li>The App does not require an account and does not collect your name, email address or phone number.</li>
   <li>Network scan results are stored only on your device and are never sent to us.</li>
   <li>The App collects usage data through Google Firebase Analytics to understand how it is used. You can turn this off in <em>Settings › Share Usage Data</em>.</li>
+  <li>The App collects error reports through Firebase Crashlytics so that crashes and failed purchases can be fixed. They follow the same setting.</li>
   <li>The App shows ads through Google AdMob. Buying Radar Pro turns the ads off.</li>
   <li>Radar Pro purchases are verified through Adapty.</li>
 </ul>
@@ -123,11 +138,23 @@
 <h2>Usage data (Firebase Analytics)</h2>
 <p>The App uses Firebase Analytics, provided by Google LLC, to understand and improve how it is used. It collects:</p>
 <ul>
-  <li>usage events such as which screens are opened, scans started and completed, scan duration and the number of devices found (numbers only), and when the purchase screen is shown,</li>
+  <li>usage events such as which screens are opened, scans started and completed, scan duration and the number of devices found (as numbers only), and the type of app chosen to share a scan,</li>
+  <li>where the purchase screen was opened from, how a purchase or restore ended (started, completed, cancelled, failed) and, if it failed, a fixed error code,</li>
   <li>an app instance ID that Firebase creates for the App, and basic device and app information.</li>
 </ul>
-<p>Network names, IP or MAC addresses, device names and port results are never sent to Firebase. Ad-related consent signals are always set to denied, so Analytics data is not used for ad personalization and Analytics does not collect the advertising ID. In the European Economic Area, the United Kingdom and Switzerland, Analytics storage is turned on or off according to your answer in Google's consent form.</p>
+<p>Network names, IP or MAC addresses, device names and port results are never sent to Firebase. Analytics does not collect the advertising ID. The ad personalization signal is always set to denied, so Analytics data is not used to show you personalized ads.</p>
+<p>So that we can see how many installs and purchases our own app ads on Google Ads bring, we allow Google to use Analytics data for ad measurement. In the European Economic Area, the United Kingdom and Switzerland, both Analytics storage and this measurement are turned on or off according to your answer in Google's consent form.</p>
 <p>You can turn collection off at any time in <em>Settings › Share Usage Data</em>. Turning it off stops collection and resets the analytics ID. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</p>
+
+<h2>Error reports (Firebase Crashlytics)</h2>
+<p>The App uses Firebase Crashlytics, provided by Google LLC, so that we can see and fix crashes and errors in the purchase screen, purchases and restores. Error reports are part of App versions after 2.3.3. A report contains:</p>
+<ul>
+  <li>the place in the code where the error happened and a fixed error code,</li>
+  <li>the device model and the operating system and App versions,</li>
+  <li>the usage events before the error (event names, numbers and fixed codes) and random installation IDs created by Firebase.</li>
+</ul>
+<p>To work out how often the App runs without crashing, a short session record is also sent when the App is opened, even without an error: the time, device model, versions and the same random IDs.</p>
+<p>Network names, IP or MAC addresses, device names and port results are not added to reports. Reports and session records follow the same setting as usage data: nothing is sent while <em>Settings › Share Usage Data</em> is off, or if you did not allow it in the consent form.</p>
 
 <h2>Advertising (Google AdMob)</h2>
 <p>The App shows banner and full-screen ads through Google AdMob, provided by Google LLC; Radar Pro users see no ads. To serve and measure ads, cap their frequency and prevent fraud, AdMob may collect and process:</p>
@@ -147,11 +174,12 @@
 <p>If you email us from the App, we use your email address and message only to reply to you.</p>
 
 <h2>Sharing</h2>
-<p>We do not sell your personal data. The usage, advertising and purchase data described above is processed by Google (Firebase, AdMob) and Adapty only for the purposes stated, under their own policies.</p>
+<p>We do not sell your personal data. The usage, error, advertising and purchase data described above is processed by Google (Firebase, AdMob, Google Ads) and Adapty only for the purposes stated, under their own policies.</p>
 
 <h2 id="deletion">Data retention and deletion</h2>
 <p><strong>Data on your device:</strong> Scan history and the names and icons you give devices stay on your device until you delete them. You can delete a scan or a network in History, or remove everything by deleting the App. This data is never sent to us, so we hold no copy to delete.</p>
 <p><strong>Usage data (Firebase Analytics):</strong> Event-level data is kept for at most 14 months and then deleted automatically. Turning off <em>Settings › Share Usage Data</em> stops collection and resets the analytics ID, so earlier data can no longer be tied to your device.</p>
+<p><strong>Error reports (Firebase Crashlytics):</strong> Kept for 90 days and then deleted.</p>
 <p><strong>Advertising data (AdMob):</strong> Kept by Google under <a href="https://policies.google.com/technologies/retention">Google's retention policy</a>. On Android you can reset or delete your advertising ID in your device settings at any time.</p>
 <p><strong>Purchase record (Adapty):</strong> The Adapty profile ID and purchase history are kept for as long as the App uses Adapty, so Radar Pro stays unlocked. If your profile is deleted, your purchase remains on your Apple or Google account and you can unlock Radar Pro again with <em>Restore Purchases</em> in the App.</p>
 <p><strong>Requesting deletion:</strong> Email <a href="mailto:info@someplus.work?subject=Radar%20data%20deletion">info@someplus.work</a> with the subject "Radar data deletion". If you bought Radar Pro, include the order number from your Google Play or App Store receipt; we use it to find and delete your Adapty profile and the data of the Firebase ID linked to it. We complete requests within 30 days and let you know. Because the App keeps no account that identifies you by name or email, we cannot link Firebase data to you if you have not made a purchase; in that case turning off <em>Share Usage Data</em> breaks the link to you, and the remaining data is deleted within 14 months at the latest. We use your email address only to answer your request.</p>
